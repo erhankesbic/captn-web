@@ -20,35 +20,62 @@ export default async function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "radial-gradient(900px 500px at 75% 0%, rgba(40,232,196,0.28), transparent 60%), #08090e",
+          background:
+            "radial-gradient(760px 480px at 18% 8%, rgba(36,158,168,0.22), transparent 64%), radial-gradient(620px 440px at 88% 14%, rgba(112,102,204,0.16), transparent 64%), #F6F6F3",
           fontFamily: "system-ui, sans-serif",
-          color: "#f4f6f8",
-          padding: "70px 80px",
+          color: "#111317",
+          padding: "64px 76px",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <img src={src(icon)} width={72} height={72} style={{ borderRadius: 18 }} alt="" />
-            <div style={{ fontSize: 40, fontWeight: 900 }}>Capt&apos;n</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <img
+              src={src(icon)}
+              width={64}
+              height={64}
+              style={{ borderRadius: 16, boxShadow: "0 8px 20px rgba(17,19,23,0.12)" }}
+              alt=""
+            />
+            <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: -1 }}>Capt&apos;n</div>
           </div>
-          <div style={{ marginTop: 40, fontSize: 76, fontWeight: 900, lineHeight: 1.02, letterSpacing: -2 }}>
+          <div style={{ marginTop: 36, fontSize: 74, fontWeight: 700, lineHeight: 1.04, letterSpacing: -2.5 }}>
             Dein Coach.
           </div>
-          <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.02, letterSpacing: -2, color: "#28e8c4" }}>
+          <div
+            style={{
+              fontSize: 74,
+              fontWeight: 700,
+              lineHeight: 1.04,
+              letterSpacing: -2.5,
+              color: "#057A66",
+            }}
+          >
             Immer an Bord.
           </div>
-          <div style={{ marginTop: 30, fontSize: 28, color: "rgba(255,255,255,0.72)" }}>
-            KI-Personal-Trainer für iPhone & Apple Watch
+          <div style={{ marginTop: 26, fontSize: 25, color: "#525761", maxWidth: 560, lineHeight: 1.4 }}>
+            KI-Personal-Trainer für Training, Ernährung &amp; Fortschritt – für iPhone, iPhone Duo und Apple Watch.
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center" }}>
-          <img
-            src={src(phone)}
-            width={300}
-            height={685}
-            style={{ borderRadius: 44, border: "10px solid #1b1f25", marginTop: 160 }}
-            alt=""
-          />
+          <div
+            style={{
+              display: "flex",
+              padding: 10,
+              borderRadius: 47,
+              border: "2px solid #9A9892",
+              background: "#0B0C10",
+              boxShadow: "0 30px 60px rgba(17,19,23,0.24)",
+              marginTop: 150,
+            }}
+          >
+            <img
+              src={src(phone)}
+              width={294}
+              height={638}
+              style={{ borderRadius: 35 }}
+              alt=""
+            />
+          </div>
         </div>
       </div>
     ),

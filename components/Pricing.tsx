@@ -1,105 +1,138 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { APP_STORE_URL, FEATURE_MATRIX, PLANS, type Billing } from "@/lib/site";
-import { Check } from "./ui";
+import { Check, ChevronDown } from "./ui";
 
 export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("yearly");
 
   return (
     <>
+      {/* Ebene 0 / Ebene 3: Segmented Pill Billing Switch */}
       <div className="mt-10 flex justify-center">
-        <div role="radiogroup" aria-label="Abrechnung" className="stage inline-flex gap-1 !rounded-full p-1">
+        <div
+          role="radiogroup"
+          aria-label="Abrechnungszeitraum"
+          className="well inline-flex items-center gap-1 !rounded-full p-1"
+        >
           {(
             [
               ["monthly", "Monatlich"],
               ["yearly", "Jährlich"],
             ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              aria-checked={billing === value}
-              onClick={() => setBilling(value)}
-              className={`min-h-11 rounded-full px-5 text-sm font-bold transition-colors ${
-                billing === value ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "text-[var(--text-2)] hover:text-white"
-              }`}
-            >
-              {label}
-              {value === "yearly" && (
-                <span className={billing === value ? "ml-1.5" : "ml-1.5 text-[var(--accent)]"}>· bis −27 %</span>
-              )}
-            </button>
-          ))}
+          ).map(([value, label]) => {
+            const active = billing === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setBilling(value)}
+                className={`min-h-10 rounded-full px-5 text-[13.5px] font-semibold transition-all duration-200 ${
+                  active ? "pill-active" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {label}
+                {value === "yearly" && (
+                  <span className="ml-1.5 text-[var(--accent-ink)]">· bis −27 %</span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
+      {/* 3 Skulpturale Tarif-Karten */}
       <div className="mt-10 grid gap-5 md:grid-cols-3 md:items-stretch">
         {PLANS.map((plan) => {
           const yearly = billing === "yearly";
           return (
             <article
-              key={plan.name}
-              className={`relative flex flex-col p-7 ${
-                plan.recommended
-                  ? "rounded-[var(--radius-card)] border border-[var(--accent)]/60 bg-[linear-gradient(180deg,rgba(40,232,196,0.10),rgba(40,232,196,0.02))] shadow-[0_30px_80px_-40px_rgba(40,232,196,0.6)]"
-                  : "stage"
+              key={plan.id}
+              className={`flex flex-col p-7 sm:p-8 ${
+                plan.recommended ? "card-tinted" : "card"
               }`}
+              style={
+                plan.recommended
+                  ? ({ "--tone": "var(--accent-ink)" } as CSSProperties)
+                  : undefined
+              }
             >
-              <div className="flex items-center gap-2">
-                <h3 className="display text-2xl" style={{ color: plan.recommended ? "var(--accent)" : undefined }}>
+              <div className="flex items-center justify-between gap-3">
+                <h3
+                  className="display text-[22px]"
+                  style={{ color: plan.recommended ? "var(--accent-ink)" : "var(--ink)" }}
+                >
                   {plan.name}
                 </h3>
                 {plan.recommended && (
-                  <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--accent-ink)]">
+                  <span className="instrument-label rounded-full bg-[color-mix(in_srgb,var(--accent-ink)_12%,var(--surface))] px-3 py-1 text-[var(--accent-ink)] ring-1 ring-[color-mix(in_srgb,var(--accent-ink)_22%,transparent)]">
                     Empfohlen
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-sm text-[var(--text-3)]">{plan.tagline}</p>
+              <p className="mt-1.5 text-sm text-[var(--ink-2)]">{plan.tagline}</p>
 
-              <div className="mt-6 min-h-[92px] border-b border-[var(--hairline)] pb-6">
+              {/* Preisblock */}
+              <div className="mt-6 min-h-[96px] border-b border-[var(--hairline)] pb-6">
                 {plan.price ? (
                   <>
                     <p className="flex items-baseline gap-1.5">
-                      <span className="num text-[44px] leading-none">{plan.price[billing]}</span>
-                      <span className="text-sm font-semibold text-[var(--text-3)]">{yearly ? "/Jahr" : "/Monat"}</span>
+                      <span className="metric text-[42px] font-medium leading-none text-[var(--ink)]">
+                        {plan.price[billing]}
+                      </span>
+                      <span className="text-sm font-medium text-[var(--ink-3)]">
+                        {yearly ? "/ Jahr" : "/ Monat"}
+                      </span>
                     </p>
-                    <p className="mt-2.5 flex flex-wrap items-center gap-2 text-sm text-[var(--text-2)]">
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-[var(--ink-2)]">
                       {yearly ? (
                         <>
-                          <span>≈ {plan.perMonth}/Monat</span>
-                          <span className="rounded-full bg-[var(--nutrition)]/15 px-2 py-0.5 text-xs font-bold text-[var(--nutrition)]">
+                          <span className="metric">≈ {plan.perMonth} / Monat</span>
+                          <span className="rounded-full bg-[color-mix(in_srgb,var(--nutrition-ink)_12%,transparent)] px-2.5 py-0.5 text-xs font-semibold text-[var(--nutrition-ink)]">
                             {plan.savings}
                           </span>
                           {plan.yearlyTrial && (
-                            <span className="rounded-full bg-white/8 px-2 py-0.5 text-xs font-bold text-white">
+                            <span className="well !rounded-full px-2.5 py-0.5 text-xs font-semibold text-[var(--ink)]">
                               {plan.yearlyTrial}
                             </span>
                           )}
                         </>
                       ) : (
-                        <span>jederzeit kündbar</span>
+                        <span>Monatlich flexibel kündbar</span>
                       )}
-                    </p>
+                    </div>
                   </>
                 ) : (
                   <>
-                    <p className="num text-[44px] leading-none">0 €</p>
-                    <p className="mt-2.5 text-sm text-[var(--text-2)]">für immer kostenlos</p>
+                    <p className="metric text-[42px] font-medium leading-none text-[var(--ink)]">
+                      0 €
+                    </p>
+                    <p className="mt-3 text-[13px] text-[var(--ink-2)]">
+                      Dauerhaft kostenlos nutzen
+                    </p>
                   </>
                 )}
               </div>
 
+              {/* Highlights */}
               <ul className="mt-6 flex-1 space-y-3.5">
                 {plan.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 text-[15px] text-[var(--text)]">
-                    <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+                  <li key={h} className="flex items-start gap-3 text-[14.5px] leading-snug text-[var(--ink)]">
+                    <span
+                      className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full"
+                      style={{
+                        background: plan.recommended
+                          ? "color-mix(in srgb, var(--accent-ink) 14%, transparent)"
+                          : "var(--well)",
+                        color: plan.recommended ? "var(--accent-ink)" : "var(--ink-2)",
+                      }}
+                    >
                       <Check size={12} />
                     </span>
-                    {h}
+                    <span>{h}</span>
                   </li>
                 ))}
               </ul>
@@ -108,62 +141,113 @@ export default function Pricing() {
                 href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn mt-8 w-full ${plan.recommended ? "btn-primary" : "btn-ghost"}`}
+                className={`btn mt-8 w-full ${plan.recommended ? "btn-primary" : "btn-glass"}`}
               >
-                {plan.price ? (yearly && plan.yearlyTrial ? "Gratiswoche starten" : `${plan.name} wählen`) : "Kostenlos laden"}
+                {plan.price
+                  ? yearly && plan.yearlyTrial
+                    ? "7 Tage gratis testen"
+                    : `${plan.name} wählen`
+                  : "Kostenlos laden"}
               </a>
             </article>
           );
         })}
       </div>
 
-      <details className="faq stage mt-8 overflow-hidden">
-        <summary className="flex min-h-14 items-center justify-between gap-4 px-6 font-bold">
-          Alle Funktionen im Vergleich
-          <span className="plus text-2xl font-light text-[var(--accent)]" aria-hidden="true">
-            +
+      {/* Funktionsvergleich (inspiriert von SubscriptionFeatureMatrix.swift) */}
+      <details className="faq card mt-7 overflow-hidden">
+        <summary className="flex min-h-[68px] items-center justify-between gap-4 px-6 py-4 sm:px-8">
+          <div>
+            <span className="block text-[16px] font-semibold text-[var(--ink)]">
+              Alle Funktionen im Vergleich
+            </span>
+            <span className="mt-0.5 block text-xs text-[var(--ink-3)]">
+              Free · Basic · Premium – identisch zur In-App-Übersicht
+            </span>
+          </div>
+          <span className="chevron flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--well)] text-[var(--ink-2)]">
+            <ChevronDown size={17} />
           </span>
         </summary>
-        <div className="overflow-x-auto border-t border-[var(--hairline)]">
-          <table className="w-full min-w-[520px] text-sm">
-            <thead>
-              <tr className="text-left text-xs uppercase tracking-wider text-[var(--text-3)]">
-                <th scope="col" className="px-6 py-3 font-bold">Funktion</th>
-                <th scope="col" className="px-3 py-3 text-center font-bold">Free</th>
-                <th scope="col" className="px-3 py-3 text-center font-bold">Basic</th>
-                <th scope="col" className="px-3 py-3 text-center font-bold text-[var(--accent)]">Premium</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FEATURE_MATRIX.map((row) => (
-                <tr key={row.label} className="border-t border-[var(--hairline)]">
-                  <th scope="row" className="px-6 py-3.5 text-left font-medium text-[var(--text)]">
-                    {row.label}
-                  </th>
-                  {[row.free, row.basic, row.premium].map((v, i) => (
-                    <td key={i} className="px-3 py-3.5 text-center">
-                      {v === true ? (
-                        <span className="inline-flex text-[var(--accent)]" aria-label="enthalten">
-                          <Check />
+
+        <div className="border-t border-[var(--hairline)] px-4 py-4 sm:px-8 sm:py-5">
+          {/* Desktop-Spaltenköpfe */}
+          <div className="hidden grid-cols-[1.5fr_1fr_1fr_1fr] items-center gap-3 pb-3 sm:grid">
+            <span className="instrument-label text-[var(--ink-3)]">Funktion</span>
+            <span className="instrument-label text-center text-[var(--ink-3)]">Free</span>
+            <span className="instrument-label text-center text-[var(--ink-3)]">Basic</span>
+            <span className="instrument-label text-center text-[var(--accent-ink)]">Premium</span>
+          </div>
+
+          <div className="divide-y divide-[var(--hairline)]">
+            {FEATURE_MATRIX.map((row) => (
+              <div
+                key={row.label}
+                className="grid gap-2.5 py-3.5 sm:grid-cols-[1.5fr_1fr_1fr_1fr] sm:items-center sm:gap-3"
+              >
+                <div className="text-[14.5px] font-medium text-[var(--ink)]">{row.label}</div>
+
+                {/* Mobile 3-Stufen-Schiene (1:1 SubscriptionFeatureMatrix.swift) */}
+                <div className="well grid grid-cols-3 gap-1 p-1 sm:contents">
+                  {(
+                    [
+                      ["Free", row.free, false],
+                      ["Basic", row.basic, false],
+                      ["Premium", row.premium, true],
+                    ] as const
+                  ).map(([tierName, val, highlight]) => (
+                    <div
+                      key={tierName}
+                      className={`flex flex-col items-center justify-center rounded-[12px] py-2 sm:py-1.5 ${
+                        highlight
+                          ? "bg-[var(--surface)] shadow-[0_1px_3px_rgba(17,19,23,0.06)] sm:bg-[color-mix(in_srgb,var(--accent-ink)_7%,transparent)] sm:shadow-none"
+                          : ""
+                      }`}
+                    >
+                      <span
+                        className={`instrument-label mb-1 text-[9.5px] sm:hidden ${
+                          highlight ? "text-[var(--accent-ink)]" : "text-[var(--ink-3)]"
+                        }`}
+                      >
+                        {tierName}
+                      </span>
+                      {val === true ? (
+                        <span
+                          className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${
+                            highlight
+                              ? "bg-[color-mix(in_srgb,var(--accent-ink)_14%,transparent)] text-[var(--accent-ink)]"
+                              : "bg-[color-mix(in_srgb,var(--nutrition-ink)_14%,transparent)] text-[var(--nutrition-ink)]"
+                          }`}
+                          aria-label="enthalten"
+                        >
+                          <Check size={12} />
                         </span>
-                      ) : v === false ? (
-                        <span className="text-[var(--text-3)]" aria-label="nicht enthalten">—</span>
+                      ) : val === false ? (
+                        <span className="text-sm text-[var(--ink-3)]" aria-label="nicht enthalten">
+                          –
+                        </span>
                       ) : (
-                        <span className="num">{v}</span>
+                        <span
+                          className={`metric text-[13.5px] font-semibold ${
+                            highlight ? "text-[var(--accent-ink)]" : "text-[var(--ink)]"
+                          }`}
+                        >
+                          {val}
+                        </span>
                       )}
-                    </td>
+                    </div>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </details>
 
-      <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[var(--text-3)]">
-        Preise für Deutschland inkl. MwSt.; in anderen Ländern gilt der Preis im App Store. Abos verlängern sich
-        automatisch und lassen sich jederzeit in den Einstellungen deiner Apple-ID kündigen. Die Gratiswoche gibt es
-        beim Jahresabo für Neukunden.
+      <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[var(--ink-3)]">
+        Preise für Deutschland inkl. MwSt.; in anderen Ländern gilt der Preis im App Store. Abos
+        verlängern sich automatisch und lassen sich jederzeit in den Einstellungen deiner Apple-ID
+        kündigen. Die kostenlose Testwoche gilt für das Jahresabo bei Neukunden.
       </p>
     </>
   );

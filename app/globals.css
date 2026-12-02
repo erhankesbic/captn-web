@@ -1,252 +1,816 @@
 @import "tailwindcss";
 
 /*
- * Obsidian – dieselbe Sprache wie die App (CaptnDesign.swift):
- * Obsidian-Fläche, ein leuchtendes Teal als Akzent, Hairlines statt Kartenstapel,
- * Zahlen und Überschriften in Rounded Black, Kicker in Versalien.
+ * Capt'n Web Design System v5.0
+ * Leitbild: "Sculptural Precision Instruments" — RonDesignLab Signature × Apple iOS 26 Liquid Glass.
+ * 1:1 kalibriert an CaptnDesign.swift & CaptnGlass.swift (4-Plane Physical Lighting).
+ *
+ * Ebene 0 (Recessed Well):  #EFEEE9 (Hell) / #1F222A (Dunkel) — eingravierte Spuren & Wells
+ * Ebene 1 (Canvas + Aura):  #F6F6F3 (Hell) / #0B0C0F (Dunkel) — Warm Alabaster / Graphite Velvet
+ * Ebene 2 (Sculptural Card):#FFFFFF (Hell) / #15171C (Dunkel) — gerichteter Top-Specular, kein 360°-Kasten
+ * Ebene 3 (Liquid Glass):   schwebende Navigation, Pill-Switcher, Docks & Linsen
  */
-:root {
-  color-scheme: dark;
 
-  --bg: #08090e;
-  --bg-deep: #030407;
-  --raise: #10141a;
-  --row: rgba(255, 255, 255, 0.04);
-  --row-strong: rgba(255, 255, 255, 0.07);
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
+:root,
+[data-theme="light"] {
+  color-scheme: light;
 
-  --text: #f4f6f8;
-  --text-2: rgba(255, 255, 255, 0.72);
-  --text-3: rgba(255, 255, 255, 0.52);
+  /* 4-Plane Neutrale (85 % der Fläche) */
+  --canvas: #f6f6f3;
+  --canvas-subtle: #eeede8;
+  --surface: #ffffff;
+  --well: #efeee9;
+  --well-strong: #e3e2dc;
 
-  --accent: #28e8c4;
-  --accent-deep: #13b89a;
-  --accent-ink: #001a14;
+  --ink: #111317;
+  --ink-2: #525761;
+  --ink-3: #6e747f;
+  --hairline: rgba(17, 19, 23, 0.08);
+  --hairline-strong: rgba(17, 19, 23, 0.14);
 
-  --nutrition: #29b380;
-  --progress: #f59433;
-  --coach: #8c59eb;
-  --workout: #f05a4f;
+  /* WCAG-AA Semantik-Inks (1:1 aus CaptnDesign.swift) */
+  --accent: #089d85;
+  --accent-hover: #078a75;
+  --accent-ink: #057a66;
+  --on-accent: #ffffff;
 
-  --radius-card: 22px;
+  --nutrition-ink: #178f5d;
+  --gold-ink: #b57a00;
+  --coach-ink: #4e5fd1;
+  --water-ink: #1b82c9;
+  --progress-ink: #c66820;
+
+  /* Plane 2: Sculptural Card Lichtsignatur */
+  --card-shadow:
+    0 12px 32px -12px rgba(17, 19, 23, 0.055),
+    0 2px 6px -1px rgba(17, 19, 23, 0.04),
+    0 0 0 1px rgba(36, 34, 28, 0.055);
+  --card-specular: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  /* Plane 0: Recessed Well Lichtsignatur */
+  --well-shadow:
+    inset 0 1px 2px rgba(17, 19, 23, 0.05),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 0.5px rgba(17, 19, 23, 0.04);
+
+  /* Plane 3: Apple iOS 26 Liquid Glass */
+  --glass-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 100%);
+  --glass-bg-solid: rgba(255, 255, 255, 0.92);
+  --glass-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    inset 0 -0.5px 0.5px rgba(17, 19, 23, 0.06),
+    0 0 0 0.5px rgba(17, 19, 23, 0.075);
+  --glass-shadow:
+    0 16px 40px -14px rgba(17, 19, 23, 0.14),
+    0 2px 8px -2px rgba(17, 19, 23, 0.06);
+
+  /* Ambient Aura Opacity */
+  --aura-peak: 0.22;
+  --aura-secondary: 0.14;
+
+  /* Radien & Raster (4-pt-System aus CaptnDesign.swift) */
+  --radius-hero: 34px;
+  --radius-card: 28px;
+  --radius-tile: 20px;
+  --radius-well: 16px;
   --radius-pill: 999px;
   --gutter: 20px;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #0b0c0f;
+  --canvas-subtle: #08090c;
+  --surface: #15171c;
+  --well: #1f222a;
+  --well-strong: #2b2f3a;
+
+  --ink: #f5f7fa;
+  --ink-2: rgba(245, 247, 250, 0.72);
+  --ink-3: rgba(245, 247, 250, 0.54);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #28e8c4;
+  --accent-hover: #3ff0cf;
+  --accent-ink: #28e8c4;
+  --on-accent: #041512;
+
+  --nutrition-ink: #4ce09b;
+  --gold-ink: #f2c15b;
+  --coach-ink: #8c9eff;
+  --water-ink: #57b8ff;
+  --progress-ink: #f59b56;
+
+  /* Dunkelmodus: null schwere Schatten, klarer 0,5px Top-Specular */
+  --card-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 20px 50px -28px rgba(0, 0, 0, 0.55);
+  --card-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --well-shadow:
+    inset 0 1px 2.5px rgba(0, 0, 0, 0.36),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
+
+  --glass-bg: linear-gradient(165deg, rgba(34, 38, 48, 0.78) 0%, rgba(21, 23, 28, 0.62) 100%);
+  --glass-bg-solid: rgba(24, 27, 34, 0.94);
+  --glass-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.19),
+    inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.35),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  --glass-shadow:
+    0 20px 48px -16px rgba(0, 0, 0, 0.65),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35);
+
+  --aura-peak: 0.34;
+  --aura-secondary: 0.22;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: ui-rounded, "SF Pro Rounded", var(--font-nunito), var(--font-geist-sans), sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-  background: var(--bg-deep);
+  scroll-padding-top: 96px;
+  background: var(--canvas);
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* ===== Typografie ===== */
+/* ===== Typografie: Architectural Precision Mix ===== */
 .display {
   font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--tone, var(--accent));
-}
-.kicker::before {
-  content: "";
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  box-shadow: 0 0 12px currentColor;
+.display-tight {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.036em;
+  line-height: 1.03;
+  text-wrap: balance;
 }
 
 .lead {
-  color: var(--text-2);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  color: var(--ink-2);
+  font-size: clamp(1.03rem, 1.3vw, 1.16rem);
+  line-height: 1.62;
+  font-weight: 400;
   text-wrap: pretty;
 }
 
-.num {
+.metric {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.028em;
+}
+
+.instrument-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
-/* ===== Flächen ===== */
-.stage {
-  background: var(--row);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
+/* Ruhige Kicker-Pille (ersetzt alte Neon-Linie) */
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--tone, var(--accent-ink));
+  background: color-mix(in srgb, var(--tone, var(--accent-ink)) 10%, var(--surface));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 0 0 1px color-mix(in srgb, var(--tone, var(--accent-ink)) 16%, transparent);
+}
+[data-theme="dark"] .kicker-pill {
+  background: color-mix(in srgb, var(--tone, var(--accent-ink)) 13%, var(--surface));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px color-mix(in srgb, var(--tone, var(--accent-ink)) 24%, transparent);
 }
 
-.section {
-  padding: 96px var(--gutter);
-}
-@media (min-width: 768px) {
-  .section {
-    padding: 128px 32px;
-  }
-}
-
+/* ===== Layout-Container ===== */
 .wrap {
-  max-width: 1120px;
+  max-width: 1160px;
   margin-inline: auto;
 }
 
-/* Bühnenlicht: weicher Farbschein hinter einem Bereich (wie CaptnBreathingBackground) */
-.stage-light {
+.section {
+  padding: 88px var(--gutter);
+}
+@media (min-width: 768px) {
+  .section {
+    padding: 120px 32px;
+  }
+}
+
+/* ===== 4-Plane Physical Surfaces ===== */
+
+/* Ebene 0: Eingravierter Well */
+.well {
+  background: var(--well);
+  border-radius: var(--radius-well);
+  box-shadow: var(--well-shadow);
+}
+
+/* Ebene 2: Skulpturale Porcelain-/Obsidian-Karte */
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-specular), var(--card-shadow);
+}
+
+/* Ebene 2 mit gerichtetem Top-Trailing-Ambient-Bloom (1:1 captnTintedCard) */
+.card-tinted {
+  position: relative;
+  background:
+    radial-gradient(
+      280px 240px at 94% 4%,
+      color-mix(in srgb, var(--tone, var(--accent-ink)) 13%, transparent),
+      color-mix(in srgb, var(--tone, var(--accent-ink)) 4%, transparent) 48%,
+      transparent 76%
+    ),
+    var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 1px color-mix(in srgb, var(--tone, var(--accent-ink)) 20%, transparent),
+    0 18px 42px -18px color-mix(in srgb, var(--tone, var(--accent-ink)) 22%, rgba(17, 19, 23, 0.08));
+}
+[data-theme="dark"] .card-tinted {
+  background:
+    radial-gradient(
+      280px 240px at 94% 4%,
+      color-mix(in srgb, var(--tone, var(--accent-ink)) 22%, transparent),
+      color-mix(in srgb, var(--tone, var(--accent-ink)) 7%, transparent) 48%,
+      transparent 76%
+    ),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px color-mix(in srgb, var(--tone, var(--accent-ink)) 28%, transparent),
+    0 24px 60px -24px rgba(0, 0, 0, 0.65);
+}
+
+/* Ebene 3: Echtes Apple iOS 26 Liquid Glass */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+
+.liquid-glass-subtle {
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--glass-rim), 0 8px 24px -10px rgba(17, 19, 23, 0.1);
+}
+
+/* Kalibrierte aktive Pille (Ebene 2/3, Hell & Dunkel) */
+.pill-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 10px -2px rgba(17, 19, 23, 0.12),
+    0 0 0 0.5px rgba(17, 19, 23, 0.05);
+}
+[data-theme="dark"] .pill-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 14px -4px rgba(0, 0, 0, 0.5),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+/* Schwebende Navigation im Ruhezustand (oben auf der Aura) */
+.nav-glass-idle {
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 0 0 0.5px var(--hairline);
+}
+[data-theme="dark"] .nav-glass-idle {
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 0.5px var(--hairline);
+}
+
+/* ===== CaptnAmbientAura (1:1 aus CaptnGlass.swift) ===== */
+.hero-aura {
   position: relative;
   isolation: isolate;
 }
-.stage-light::before {
+.hero-aura::before {
   content: "";
   position: absolute;
-  inset: -10% 0;
+  inset: 0 0 auto 0;
+  height: 620px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--tone, var(--accent)) 22%, transparent),
-    transparent
-  );
-  filter: blur(20px);
-  opacity: 0.8;
+  background:
+    radial-gradient(
+      58% 68% at 18% 6%,
+      rgba(36, 158, 168, var(--aura-peak)),
+      rgba(51, 128, 204, calc(var(--aura-peak) * 0.45)) 48%,
+      transparent 82%
+    ),
+    radial-gradient(
+      50% 62% at 86% 12%,
+      rgba(112, 102, 204, var(--aura-secondary)),
+      rgba(51, 128, 204, calc(var(--aura-secondary) * 0.35)) 48%,
+      transparent 80%
+    );
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
 }
 
-.grain {
-  background-image:
-    radial-gradient(1200px 600px at 70% -10%, rgba(40, 232, 196, 0.12), transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, rgba(19, 184, 154, 0.08), transparent 60%),
-    linear-gradient(180deg, #0b1416 0%, var(--bg) 46%);
+/* Bewusste dunkle Medien-Bühne (CaptnHeroCard — für Apple Watch & OLED Showcase) */
+.dark-stage {
+  position: relative;
+  isolation: isolate;
+  color: #f5f7fa;
+  background:
+    radial-gradient(64% 62% at 16% 0%, rgba(25, 153, 148, 0.32), transparent 64%),
+    radial-gradient(54% 58% at 88% 14%, rgba(46, 112, 189, 0.24), transparent 66%),
+    radial-gradient(60% 50% at 50% 100%, rgba(18, 92, 98, 0.18), transparent 70%),
+    #0b0c0f;
+  border-radius: var(--radius-hero);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 32px 80px -28px rgba(11, 12, 15, 0.45);
 }
 
-/* ===== Buttons ===== */
+.dark-stage-card {
+  background: rgba(21, 23, 28, 0.86);
+  border-radius: var(--radius-tile);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ===== Buttons (EINE gefüllte Hauptaktion — Kapsel wie .captnGlassProminent) ===== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 52px;
+  gap: 9px;
+  min-height: 50px;
   padding: 0 24px;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
+
 .btn-primary {
   background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 10px 40px -10px rgba(40, 232, 196, 0.6);
+  color: var(--on-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 26px -10px color-mix(in srgb, var(--accent) 62%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.08);
 }
 .btn-primary:hover {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset, 0 14px 50px -8px rgba(40, 232, 196, 0.75);
-}
-.btn-ghost {
-  background: var(--row);
-  color: var(--text);
-  border: 1px solid var(--hairline-strong);
-}
-.btn-ghost:hover {
-  background: var(--row-strong);
+  background: var(--accent-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 14px 32px -10px color-mix(in srgb, var(--accent) 72%, transparent),
+    0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* ===== Geräte-Rahmen ===== */
-/* Rahmen folgt dem Screenshot – kein Beschnitt an den Seiten */
-.phone {
-  width: var(--w, 280px);
-  padding: 10px;
-  border-radius: calc(var(--w, 280px) * 0.165);
-  background: linear-gradient(145deg, #2a2f36, #0d0f13 40%, #1b1f25);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
-    0 40px 80px -30px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba(0, 0, 0, 0.8);
+.btn-glass {
+  background: var(--glass-bg);
+  color: var(--ink);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--glass-rim), 0 6px 18px -8px rgba(17, 19, 23, 0.12);
 }
-.phone img {
+.btn-glass:hover {
+  background: var(--glass-bg-solid);
+}
+
+/* ===== Natural Titanium iPhone Hardware Frame (Apple Keynote Calibration) ===== */
+.iphone-frame {
+  --phone-b: calc(var(--phone-w, 290px) * 0.021);
+  --phone-r-screen: calc(var(--phone-w, 290px) * 0.1114);
+  position: relative;
+  width: var(--phone-w, 290px);
+  max-width: 100%;
+  border: 2.5px solid transparent;
+  padding: var(--phone-b);
+  border-radius: calc(var(--phone-r-screen) + var(--phone-b) + 2.5px);
+  background:
+    linear-gradient(180deg, #0d0e12 0%, #050608 100%) padding-box,
+    linear-gradient(148deg, #d0ccc3 0%, #86847e 22%, #47494f 48%, #8e8c85 78%, #d6d1c7 100%) border-box;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    0 0 0 0.75px rgba(17, 19, 23, 0.18),
+    0 34px 72px -26px rgba(15, 18, 24, 0.32),
+    0 12px 26px -12px rgba(15, 18, 24, 0.18);
+}
+[data-theme="dark"] .iphone-frame {
+  background:
+    linear-gradient(180deg, #0b0c10 0%, #040507 100%) padding-box,
+    linear-gradient(148deg, #9598a0 0%, #4c4f57 24%, #272a31 52%, #5c6068 80%, #a2a5ad 100%) border-box;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 42px 92px -26px rgba(0, 0, 0, 0.86);
+}
+
+/* Machined Titanium Hardware Buttons (Action, Vol+, Vol-, Side/Power) */
+.iphone-btn {
+  position: absolute;
+  width: 2.2px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #cbc7be 0%, #6f6d69 48%, #a6a39b 100%);
+  box-shadow: 0 0 0 0.5px rgba(17, 19, 23, 0.16);
+}
+[data-theme="dark"] .iphone-btn {
+  background: linear-gradient(180deg, #888b93 0%, #3a3d45 50%, #6c7078 100%);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+.iphone-btn-left {
+  left: -4.5px;
+  border-radius: 2px 0 0 2px;
+}
+.iphone-btn-right {
+  right: -4.5px;
+  border-radius: 0 2px 2px 0;
+}
+.iphone-btn-action {
+  top: 15.5%;
+  height: 4.4%;
+}
+.iphone-btn-vol-up {
+  top: 23.2%;
+  height: 7.8%;
+}
+.iphone-btn-vol-down {
+  top: 33%;
+  height: 7.8%;
+}
+.iphone-btn-power {
+  top: 26.5%;
+  height: 11.8%;
+}
+
+.iphone-screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  border-radius: var(--phone-r-screen);
+  background: #f6f6f3;
+  aspect-ratio: 720 / 1564;
+}
+.iphone-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.iphone-screen img {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: calc(var(--w, 280px) * 0.13);
-  background: var(--bg-deep);
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
-/* Seitliche Hero-Geräte: abgedunkelt statt durchsichtig, damit nichts durchscheint */
-.hero-side img {
-  filter: brightness(0.6) saturate(0.85);
+/* Kalibrierte Dynamic Island (vermessene Ratio aus 1320×2868 iPhone-Screenshot) */
+.iphone-island {
+  position: absolute;
+  top: 1.44%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 21.8%;
+  height: 3.9%;
+  border-radius: 999px;
+  background: #050608;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.07),
+    0 0 1px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+  z-index: 4;
+}
+.iphone-island::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11.5%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #233352 0%, #0b1120 65%, #04060a 100%);
+  box-shadow: inset 0 0 0 0.5px rgba(120, 160, 220, 0.25);
 }
 
-.watch {
-  width: 150px;
-  aspect-ratio: 368 / 448;
-  padding: 9px;
-  border-radius: 46px;
-  background: linear-gradient(145deg, #30353c, #0e1014 45%, #22262c);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 30px 60px -25px rgba(0, 0, 0, 0.9);
+/* ===== Unfolded iPhone Duo Titanium Hardware Frame (1440×1013 Landscape Foldable) ===== */
+.duo-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--duo-w, 920px);
+  margin-inline: auto;
+  container-type: inline-size;
 }
-.watch img {
+
+.duo-frame {
+  --duo-rim: clamp(1.5px, 0.28cqw, 2.5px);
+  --duo-pad: 1.35cqw;
+  --duo-r-screen: 3.29cqw;
+  position: relative;
+  width: 100%;
+  border: var(--duo-rim) solid transparent;
+  padding: var(--duo-pad);
+  border-radius: calc(var(--duo-r-screen) + var(--duo-pad) + var(--duo-rim));
+  background:
+    linear-gradient(180deg, #0d0e12 0%, #050608 100%) padding-box,
+    linear-gradient(135deg, #d2cec5 0%, #86847d 22%, #47494f 48%, #8f8d87 76%, #d8d3c9 100%) border-box;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    0 0 0 0.75px rgba(17, 19, 23, 0.18),
+    0 38px 86px -28px rgba(15, 18, 24, 0.30),
+    0 14px 30px -14px rgba(15, 18, 24, 0.16);
+}
+[data-theme="dark"] .duo-frame {
+  background:
+    linear-gradient(180deg, #0b0c10 0%, #040507 100%) padding-box,
+    linear-gradient(135deg, #989ba3 0%, #4e5159 24%, #262930 52%, #60646c 78%, #a6a9b2 100%) border-box;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 46px 104px -28px rgba(0, 0, 0, 0.86);
+}
+
+/* Precision Machined Center Titanium Hinge Caps (top & bottom of fold axis) */
+.duo-hinge {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(22px, 3.8cqw, 38px);
+  height: calc(var(--duo-rim) + 1.5px);
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    #777671 0%,
+    #cfcbc2 28%,
+    #9f9d96 47%,
+    #34363c 50%,
+    #9f9d96 53%,
+    #cfcbc2 72%,
+    #777671 100%
+  );
+  box-shadow: 0 0 0 0.5px rgba(17, 19, 23, 0.22);
+}
+[data-theme="dark"] .duo-hinge {
+  background: linear-gradient(
+    90deg,
+    #4c4f57 0%,
+    #9fa3ac 28%,
+    #6c7078 47%,
+    #1c1e24 50%,
+    #6c7078 53%,
+    #9fa3ac 72%,
+    #4c4f57 100%
+  );
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+}
+.duo-hinge-top {
+  top: calc(-1 * var(--duo-rim) - 1px);
+  border-radius: 3px 3px 1px 1px;
+}
+.duo-hinge-bottom {
+  bottom: calc(-1 * var(--duo-rim) - 1px);
+  border-radius: 1px 1px 3px 3px;
+}
+
+/* Subtle Top-Edge Titanium Buttons (unfolded landscape ergonomics) */
+.duo-edge-btn {
+  position: absolute;
+  top: calc(-1 * var(--duo-rim) - 1.5px);
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #b8b4ab 0%, #7d7b75 50%, #cbc7be 100%);
+  box-shadow: 0 0 0 0.5px rgba(17, 19, 23, 0.16);
+}
+[data-theme="dark"] .duo-edge-btn {
+  background: linear-gradient(90deg, #777b83 0%, #444750 50%, #8f939c 100%);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+.duo-edge-btn-vol {
+  right: 17%;
+  width: 6.2%;
+}
+.duo-edge-btn-power {
+  right: 8.5%;
+  width: 4.8%;
+}
+
+.duo-screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  border-radius: var(--duo-r-screen);
+  background: #f6f6f3;
+  aspect-ratio: 1440 / 1013;
+}
+
+/* Open-book glass specular sheen across the two halves */
+.duo-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 44%,
+    rgba(0, 0, 0, 0.015) 49.6%,
+    rgba(255, 255, 255, 0.055) 50.8%,
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+.duo-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.duo-screen img {
+  display: block;
   width: 100%;
   height: 100%;
-  border-radius: 30px;
   object-fit: cover;
+  object-position: top center;
 }
 
-/* ===== Galerie ===== */
-.rail {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  padding: 8px var(--gutter) 24px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-}
-.rail > * {
-  scroll-snap-align: center;
-  flex: 0 0 auto;
+/* Authentic Center Fold Crease Lighting (kalibriert nach compose.py L128-136) */
+.duo-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(6px, 1.1cqw, 11px);
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.038) 24%,
+    rgba(0, 0, 0, 0.085) 47%,
+    rgba(0, 0, 0, 0.045) 58%,
+    rgba(255, 255, 255, 0.16) 76%,
+    transparent 100%
+  );
 }
 
-/* ===== FAQ ===== */
+/* ===== Apple Watch Titanium Chassis (46mm watchOS 26 Safe-Area Calibrated) ===== */
+.watch-chassis {
+  position: relative;
+  width: 214px;
+  aspect-ratio: 416 / 496;
+  border: 2px solid transparent;
+  padding: 8px;
+  border-radius: 44px;
+  background:
+    linear-gradient(180deg, #090a0d 0%, #050608 100%) padding-box,
+    linear-gradient(148deg, #7e838d 0%, #373a42 36%, #1e2127 66%, #686d76 100%) border-box;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    0 28px 60px -18px rgba(0, 0, 0, 0.82);
+}
+
+/* Knurled Digital Crown & Flush Side Button */
+.watch-chassis::before {
+  content: "";
+  position: absolute;
+  right: -6.5px;
+  top: 23%;
+  width: 4.6px;
+  height: 32px;
+  border-radius: 0 3px 3px 0;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26) 0px,
+      rgba(255, 255, 255, 0.26) 1.5px,
+      rgba(0, 0, 0, 0.42) 1.5px,
+      rgba(0, 0, 0, 0.42) 3px
+    ),
+    linear-gradient(180deg, #707580 0%, #2b2e36 50%, #585d68 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    1px 0 3px rgba(0, 0, 0, 0.45);
+}
+.watch-chassis::after {
+  content: "";
+  position: absolute;
+  right: -4.5px;
+  top: 47%;
+  width: 2.6px;
+  height: 46px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #5e636e 0%, #24272f 60%, #484d57 100%);
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.watch-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0c0f;
+  color: #f5f7fa;
+  font-family: var(--font-sans);
+  position: relative;
+}
+.watch-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.01) 28%,
+    transparent 48%
+  );
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ===== FAQ Accordion ===== */
 .faq summary {
   list-style: none;
   cursor: pointer;
@@ -254,77 +818,113 @@ body {
 .faq summary::-webkit-details-marker {
   display: none;
 }
-.faq .plus {
-  transition: transform 0.25s ease;
+.faq .chevron {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.faq[open] .plus {
-  transform: rotate(45deg);
+.faq[open] .chevron {
+  transform: rotate(180deg);
 }
 
-/* ===== Einblenden beim Scrollen (ohne JavaScript, nur wo unterstützt) ===== */
+/* ===== Ruhige, 120-Hz-saubere Motion (respektiert prefers-reduced-motion) ===== */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 28%;
-    }
-  }
-  .float {
-    animation: float 7s ease-in-out infinite;
+  .float-gentle {
+    animation: float-gentle 7.5s ease-in-out infinite;
   }
 }
-@keyframes reveal {
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes screen-in {
   from {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(8px) scale(0.992);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+
+.animate-screen-in {
+  animation: screen-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ===== Rechtstexte ===== */
+/* Horizontale Scroll-Schiene auf Mobile */
+.rail {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+}
+
+/* ===== Rechtstexte (Alabaster / Graphite Velvet Editorial) ===== */
 .legal h1 {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 2.25rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 .legal h2 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-weight: 600;
+  font-size: 1.18rem;
+  letter-spacing: -0.015em;
   margin-top: 2.25rem;
-  color: var(--text);
+  color: var(--ink);
 }
 .legal p,
 .legal li {
-  color: var(--text-2);
-  line-height: 1.7;
-  margin-top: 0.6rem;
+  color: var(--ink-2);
+  line-height: 1.72;
+  margin-top: 0.65rem;
+}
+.legal strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .legal ul {
   list-style: disc;
   padding-left: 1.25rem;
 }
 .legal a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .legal hr {
   border-color: var(--hairline);
-  margin: 4rem 0;
+  margin: 3.5rem 0;
+}
+
+/* Theme-sensitive Brand Images (kein JS-Flackern) */
+.theme-light-only {
+  display: block;
+}
+.theme-dark-only {
+  display: none;
+}
+[data-theme="dark"] .theme-light-only {
+  display: none;
+}
+[data-theme="dark"] .theme-dark-only {
+  display: block;
 }

@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Nunito } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Ersatz für SF Pro Rounded auf Geräten ohne Apple-Systemschrift
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: ["800", "900"] });
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
 
 const TITLE = "Capt'n – Dein KI-Personal-Trainer für Training & Ernährung";
 const DESCRIPTION =
-  "Trainingsplan nach Maß, Ernährung in Sekunden erfasst und ein KI-Coach, der für dich handelt. Für iPhone und Apple Watch – kostenlos im App Store.";
+  "Maßgeschneiderte KI-Trainingspläne, Live-Workout mit Pausen-Chronograph, Ernährung per Foto, Text oder Barcode und Apple-Watch-Begleitung – im neuen iOS-26-Liquid-Glass-Design.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,14 +31,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090e",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F6F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0C0F" },
+  ],
 };
+
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var stored = localStorage.getItem('captn-theme');
+    if (stored === 'dark' || stored === 'light') {
+      document.documentElement.setAttribute('data-theme', stored);
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de">
-      <body className={`${geist.variable} ${nunito.variable}`}>{children}</body>
+    <html lang="de" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className={inter.variable}>{children}</body>
     </html>
   );
 }

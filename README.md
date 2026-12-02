@@ -5,18 +5,20 @@ Landingpage für die App Capt'n (getcaptn.de, getcaptn.com leitet weiter). Next.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
+npm run lint    # ESLint prüfen
 npm run build   # vor jedem Push
 ```
 
 ## Was wo steht
 
 - `lib/site.ts` – App-Store-Link, Support-Adresse, **Preise und Abo-Limits**. Preise kommen aus App Store Connect, Limits aus `SubscriptionFeatureMatrix.swift` in der App. Ändert sich dort etwas, hier nachziehen.
-- `app/page.tsx` – Startseite mit allen Texten.
-- `app/app-datenschutz`, `app/app-nutzungsbedingungen` – werden aus der App heraus verlinkt. Adressen nicht ändern.
-- `public/screens`, `public/gallery`, `public/watch` – echte App-Screens als WebP (Quelle: `Captn/app_store_connect` und `Captn/marketing_ads/_shared/app_screens`).
+- `app/page.tsx` – Startseite mit allen Texten, Hero, Bento-Features, Preis-Vergleich und FAQ.
+- `components/AppExplorer.tsx`, `components/DuoShowcase.tsx`, `components/WatchShowcase.tsx` – interaktive iPhone-, iPhone-Duo- und Apple-Watch-Showcases (kalibrierte Titanium-Frames in `components/ui.tsx`).
+- `app/app-datenschutz`, `app/app-nutzungsbedingungen` (sowie `app/datenschutz`, `app/impressum`) – die App-Rechtsseiten werden aus der App heraus verlinkt. Adressen nicht ändern.
+- `public/screens/v5`, `public/duo`, `public/brand` – aktuelle v5.0-App-Screens (iPhone & iPhone Duo) und Marken-Assets als WebP (Quelle: `Captn/app_store_connect/liquid_glass_2026_11`).
 
 ## Design
 
-Gleiche Sprache wie die App („Obsidian“): Fläche `#08090E`, Akzent `#28E8C4`, Hairlines, Überschriften in SF Pro Rounded (Fallback Nunito). Tokens in `app/globals.css`.
+Capt'n Design System v5.0 (Liquid Glass × RonDesignLab, Hell-/Dunkelmodus): Fläche `#F6F6F3` (Alabaster) / `#0B0C0F` (Graphite Velvet), Akzent `#089D85` / `#28E8C4`, Typografie in SF Pro (Fallback Inter). Tokens in `app/globals.css`.
 
 Keine Cookies, kein Tracking, keine Drittanbieter-Einbindungen. Wer das ändert, muss Datenschutzerklärung und ggf. Einwilligung nachziehen.

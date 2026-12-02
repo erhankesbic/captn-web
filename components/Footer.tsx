@@ -11,50 +11,95 @@ const LEGAL = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--hairline)] bg-[var(--bg-deep)] px-[var(--gutter)] pb-10 pt-16 md:px-8">
-      <div className="wrap grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t border-[var(--hairline)] bg-[var(--canvas-subtle)] px-[var(--gutter)] pb-12 pt-16 md:px-8">
+      <div className="wrap grid gap-12 md:grid-cols-[1.45fr_1fr_1fr]">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="Capt'n – zur Startseite">
-            <BrandMark size={40} />
-            <span className="display text-2xl">Capt&apos;n</span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-3"
+            aria-label="Capt'n – zur Startseite"
+          >
+            <BrandMark size={38} />
+            <span className="display text-[21px] text-[var(--ink)]">Capt&apos;n</span>
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--text-3)]">
-            KI-Personal-Trainer für Training und Ernährung – auf iPhone und Apple Watch.
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--ink-2)]">
+            Dein KI-Personal-Trainer für maßgeschneidertes Training, smarte Ernährung und
+            nachvollziehbaren Fortschritt – für iPhone und Apple Watch.
+          </p>
+          <p className="mt-4 text-xs text-[var(--ink-3)]">
+            Entwickelt in Deutschland · DSGVO-konform
           </p>
         </div>
 
         <div>
-          <h2 className="kicker">App</h2>
+          <h2 className="instrument-label text-[var(--ink-3)]">App</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            <li><Link className="text-[var(--text-2)] hover:text-white" href="/#funktionen">Funktionen</Link></li>
-            <li><Link className="text-[var(--text-2)] hover:text-white" href="/#preise">Preise</Link></li>
-            <li><Link className="text-[var(--text-2)] hover:text-white" href="/#faq">Häufige Fragen</Link></li>
             <li>
-              <a className="text-[var(--text-2)] hover:text-white" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-                Im App Store
+              <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/#ueberblick">
+                Überblick
+              </Link>
+            </li>
+            <li>
+              <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/#system">
+                Funktionen
+              </Link>
+            </li>
+            <li>
+              <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/#watch">
+                Apple Watch &amp; Health
+              </Link>
+            </li>
+            <li>
+              <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/#preise">
+                Preise
+              </Link>
+            </li>
+            <li>
+              <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/#faq">
+                Häufige Fragen
+              </Link>
+            </li>
+            <li>
+              <a
+                className="font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-80"
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Im App Store laden →
               </a>
             </li>
           </ul>
         </div>
 
         <div>
-          <h2 className="kicker">Kontakt & Rechtliches</h2>
+          <h2 className="instrument-label text-[var(--ink-3)]">Kontakt &amp; Rechtliches</h2>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
-              <a className="text-[var(--text-2)] hover:text-white" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+              <a
+                className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                href={`mailto:${SUPPORT_EMAIL}`}
+              >
+                {SUPPORT_EMAIL}
+              </a>
             </li>
             {LEGAL.map((l) => (
               <li key={l.href}>
-                <Link className="text-[var(--text-2)] hover:text-white" href={l.href}>{l.label}</Link>
+                <Link
+                  className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                  href={l.href}
+                >
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div className="wrap mt-14 flex flex-col gap-2 border-t border-[var(--hairline)] pt-6 text-xs text-[var(--text-3)] md:flex-row md:justify-between">
+      <div className="wrap mt-14 flex flex-col gap-2 border-t border-[var(--hairline)] pt-6 text-xs text-[var(--ink-3)] md:flex-row md:justify-between">
         <p>© {new Date().getFullYear()} Erhan Kesbic · Capt&apos;n</p>
-        <p>Apple, Apple Watch und App Store sind Marken der Apple Inc.</p>
+        <p>Apple, iPhone, Apple Watch und App Store sind Marken der Apple Inc.</p>
       </div>
     </footer>
   );
