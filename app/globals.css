@@ -54,19 +54,25 @@
     0 0 0 0.5px rgba(17, 19, 23, 0.04);
 
   /* Plane 3: Apple iOS 26 Liquid Glass */
-  --glass-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 100%);
-  --glass-bg-solid: rgba(255, 255, 255, 0.92);
+  --glass-bg: linear-gradient(
+    162deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.78) 54%,
+    rgba(246, 249, 252, 0.74) 100%
+  );
+  --glass-bg-solid: rgba(255, 255, 255, 0.96);
   --glass-rim:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
-    inset 0 -0.5px 0.5px rgba(17, 19, 23, 0.06),
-    0 0 0 0.5px rgba(17, 19, 23, 0.075);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
+    inset 0 -0.75px 0.5px rgba(17, 19, 23, 0.06),
+    0 0 0 0.5px rgba(17, 19, 23, 0.08);
   --glass-shadow:
-    0 16px 40px -14px rgba(17, 19, 23, 0.14),
-    0 2px 8px -2px rgba(17, 19, 23, 0.06);
+    0 18px 44px -14px rgba(15, 22, 34, 0.16),
+    0 3px 10px -2px rgba(15, 22, 34, 0.07);
 
-  /* Ambient Aura Opacity */
-  --aura-peak: 0.22;
-  --aura-secondary: 0.14;
+  /* Ambient Aura Opacity (enriched mineral depth for Liquid Glass refraction) */
+  --aura-peak: 0.30;
+  --aura-secondary: 0.22;
+  --aura-tertiary: 0.17;
 
   /* Radien & Raster (4-pt-System aus CaptnDesign.swift) */
   --radius-hero: 34px;
@@ -113,18 +119,24 @@
     inset 0 1px 2.5px rgba(0, 0, 0, 0.36),
     inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
 
-  --glass-bg: linear-gradient(165deg, rgba(34, 38, 48, 0.78) 0%, rgba(21, 23, 28, 0.62) 100%);
-  --glass-bg-solid: rgba(24, 27, 34, 0.94);
+  --glass-bg: linear-gradient(
+    162deg,
+    rgba(38, 43, 56, 0.86) 0%,
+    rgba(24, 28, 36, 0.78) 54%,
+    rgba(19, 22, 29, 0.7) 100%
+  );
+  --glass-bg-solid: rgba(24, 27, 34, 0.96);
   --glass-rim:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.19),
-    inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.35),
-    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.36),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
   --glass-shadow:
-    0 20px 48px -16px rgba(0, 0, 0, 0.65),
-    0 4px 12px -2px rgba(0, 0, 0, 0.35);
+    0 22px 52px -16px rgba(0, 0, 0, 0.72),
+    0 4px 14px -2px rgba(0, 0, 0, 0.4);
 
-  --aura-peak: 0.34;
-  --aura-secondary: 0.22;
+  --aura-peak: 0.42;
+  --aura-secondary: 0.28;
+  --aura-tertiary: 0.22;
 }
 
 @theme inline {
@@ -288,53 +300,149 @@ body {
 /* Ebene 3: Echtes Apple iOS 26 Liquid Glass */
 .liquid-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(30px) saturate(210%);
+  -webkit-backdrop-filter: blur(30px) saturate(210%);
   box-shadow: var(--glass-rim), var(--glass-shadow);
 }
 
 .liquid-glass-subtle {
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
   box-shadow: var(--glass-rim), 0 8px 24px -10px rgba(17, 19, 23, 0.1);
 }
 
-/* Kalibrierte aktive Pille (Ebene 2/3, Hell & Dunkel) */
+/* Echtes dunkles Frosted Optical Glass für Smoked-Obsidian-Bühnen (#duo, #watch, Finale) */
+.liquid-glass-dark {
+  background: linear-gradient(
+    162deg,
+    rgba(28, 33, 44, 0.58) 0%,
+    rgba(22, 26, 35, 0.5) 52%,
+    rgba(18, 21, 28, 0.44) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 24px 56px -18px rgba(0, 0, 0, 0.72),
+    0 6px 16px -4px rgba(0, 0, 0, 0.42);
+}
+
+/* Schwebende Apple-iOS-26-Telemetrie-Linse mit optischer Brechung & Prism-Kante */
+.glass-lens {
+  position: relative;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.66) 48%,
+    rgba(240, 248, 252, 0.58) 100%
+  );
+  backdrop-filter: blur(26px) saturate(210%);
+  -webkit-backdrop-filter: blur(26px) saturate(210%);
+  box-shadow:
+    inset 0 1.25px 0.5px rgba(255, 255, 255, 0.98),
+    inset 0 -0.75px 0.5px rgba(14, 155, 140, 0.1),
+    0 0 0 0.5px rgba(17, 19, 23, 0.08),
+    0 22px 48px -14px rgba(15, 23, 36, 0.2),
+    0 4px 14px -2px rgba(15, 23, 36, 0.08);
+}
+.glass-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(14, 155, 140, 0.24) 42%,
+    rgba(107, 99, 204, 0.22) 76%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+[data-theme="dark"] .glass-lens {
+  background: linear-gradient(
+    152deg,
+    rgba(38, 44, 58, 0.78) 0%,
+    rgba(24, 28, 38, 0.64) 52%,
+    rgba(18, 22, 30, 0.56) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -0.5px 0 rgba(40, 232, 196, 0.14),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 26px 56px -14px rgba(0, 0, 0, 0.8),
+    0 6px 16px -4px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .glass-lens::before {
+  background: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(40, 232, 196, 0.3) 44%,
+    rgba(140, 158, 255, 0.28) 78%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+/* Kalibrierte aktive Pille (Ebene 2/3, Hell, Dunkel & Dark-Stage) */
 .pill-active {
   background: var(--surface);
   color: var(--ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
     0 2px 10px -2px rgba(17, 19, 23, 0.12),
-    0 0 0 0.5px rgba(17, 19, 23, 0.05);
+    0 0 0 0.5px rgba(17, 19, 23, 0.055);
 }
 [data-theme="dark"] .pill-active {
   background: var(--surface);
   color: var(--ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 4px 14px -4px rgba(0, 0, 0, 0.5),
-    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px -4px rgba(0, 0, 0, 0.52),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+.pill-active-dark {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  color: #f5f7fa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.28),
+    0 6px 18px -4px rgba(0, 0, 0, 0.58),
+    0 0 0 0.5px rgba(255, 255, 255, 0.18);
 }
 
 /* Schwebende Navigation im Ruhezustand (oben auf der Aura) */
 .nav-glass-idle {
-  background: color-mix(in srgb, var(--surface) 64%, transparent);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  backdrop-filter: blur(28px) saturate(205%);
+  -webkit-backdrop-filter: blur(28px) saturate(205%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
     0 0 0 0.5px var(--hairline);
 }
 [data-theme="dark"] .nav-glass-idle {
-  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 0 0 0.5px var(--hairline);
 }
 
-/* ===== CaptnAmbientAura (1:1 aus CaptnGlass.swift) ===== */
+/* ===== CaptnAmbientAura (Architectural Mineral Mesh für optische Liquid-Glass-Brechung) ===== */
 .hero-aura {
   position: relative;
   isolation: isolate;
@@ -343,48 +451,177 @@ body {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 620px;
+  height: 760px;
   z-index: -1;
   pointer-events: none;
   background:
     radial-gradient(
-      58% 68% at 18% 6%,
-      rgba(36, 158, 168, var(--aura-peak)),
-      rgba(51, 128, 204, calc(var(--aura-peak) * 0.45)) 48%,
-      transparent 82%
+      52% 62% at 14% 4%,
+      rgba(14, 155, 140, var(--aura-peak)),
+      rgba(14, 155, 140, calc(var(--aura-peak) * 0.42)) 42%,
+      transparent 76%
     ),
     radial-gradient(
-      50% 62% at 86% 12%,
-      rgba(112, 102, 204, var(--aura-secondary)),
-      rgba(51, 128, 204, calc(var(--aura-secondary) * 0.35)) 48%,
-      transparent 80%
+      48% 58% at 54% 12%,
+      rgba(51, 122, 204, var(--aura-secondary)),
+      rgba(51, 122, 204, calc(var(--aura-secondary) * 0.34)) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      50% 60% at 88% 10%,
+      rgba(107, 99, 204, var(--aura-secondary)),
+      rgba(51, 122, 204, calc(var(--aura-tertiary) * 0.45)) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      44% 44% at 72% 46%,
+      rgba(14, 155, 140, var(--aura-tertiary)),
+      transparent 74%
+    ),
+    radial-gradient(
+      68% 42% at 48% 0%,
+      rgba(255, 252, 246, 0.52),
+      transparent 70%
     );
-  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 54%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, transparent 100%);
+}
+[data-theme="dark"] .hero-aura::before {
+  background:
+    radial-gradient(
+      52% 62% at 14% 4%,
+      rgba(14, 155, 140, var(--aura-peak)),
+      rgba(14, 155, 140, calc(var(--aura-peak) * 0.38)) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      48% 58% at 54% 12%,
+      rgba(51, 122, 204, var(--aura-secondary)),
+      rgba(51, 122, 204, calc(var(--aura-secondary) * 0.34)) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      50% 60% at 88% 10%,
+      rgba(107, 99, 204, var(--aura-secondary)),
+      rgba(107, 99, 204, calc(var(--aura-tertiary) * 0.45)) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      44% 44% at 72% 46%,
+      rgba(40, 232, 196, var(--aura-tertiary)),
+      transparent 74%
+    );
 }
 
-/* Bewusste dunkle Medien-Bühne (CaptnHeroCard — für Apple Watch & OLED Showcase) */
-.dark-stage {
+/* ===== 3 Smoked Dark-Glass Stages (#duo, #watch, Closing CTA Finale) ===== */
+.dark-stage,
+.dark-stage-duo,
+.dark-stage-cta {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   color: #f5f7fa;
-  background:
-    radial-gradient(64% 62% at 16% 0%, rgba(25, 153, 148, 0.32), transparent 64%),
-    radial-gradient(54% 58% at 88% 14%, rgba(46, 112, 189, 0.24), transparent 66%),
-    radial-gradient(60% 50% at 50% 100%, rgba(18, 92, 98, 0.18), transparent 70%),
-    #0b0c0f;
   border-radius: var(--radius-hero);
+  /* WCAG-AA Dunkelbühnen-Inks gelten auf Dark Stages auch im Hellmodus */
+  --accent: #28e8c4;
+  --accent-hover: #3ff0cf;
+  --accent-ink: #28e8c4;
+  --on-accent: #041512;
+  --nutrition-ink: #4ce09b;
+  --gold-ink: #f2c15b;
+  --coach-ink: #8c9eff;
+  --water-ink: #57b8ff;
+  --progress-ink: #f59b56;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 32px 80px -28px rgba(11, 12, 15, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 36px 90px -28px rgba(7, 9, 13, 0.56);
+}
+[data-theme="dark"] .dark-stage,
+[data-theme="dark"] .dark-stage-duo,
+[data-theme="dark"] .dark-stage-cta {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.095),
+    0 40px 100px -26px rgba(0, 0, 0, 0.85);
+}
+
+/* Subtiles architektonisches Präzisions-Raster auf allen 3 Dark Stages */
+.dark-stage::before,
+.dark-stage-duo::before,
+.dark-stage-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(88% 72% at 50% 18%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(88% 72% at 50% 18%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+}
+
+/* Gerichte Top-Specular-Lichtkante (Apple Keynote Glass Rim) */
+.dark-stage::after,
+.dark-stage-duo::after,
+.dark-stage-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0 10% auto 10%;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 28%,
+    rgba(40, 232, 196, 0.34) 50%,
+    rgba(255, 255, 255, 0.26) 72%,
+    transparent 100%
+  );
+}
+
+/* Stage #2: Apple Watch & OLED Smoked Obsidian Velvet */
+.dark-stage {
+  background:
+    radial-gradient(64% 62% at 16% 0%, rgba(14, 155, 140, 0.34), transparent 64%),
+    radial-gradient(54% 58% at 88% 12%, rgba(51, 122, 204, 0.26), transparent 66%),
+    radial-gradient(60% 50% at 50% 100%, rgba(18, 92, 98, 0.2), transparent 70%),
+    #090b0f;
+}
+
+/* Stage #1: iPhone Duo Smoked Obsidian Canvas (trägt dynamisches Jewel-Overlay & WebGL) */
+.dark-stage-duo {
+  background:
+    radial-gradient(68% 54% at 50% 0%, rgba(14, 155, 140, 0.16), transparent 68%),
+    radial-gradient(54% 48% at 85% 92%, rgba(51, 122, 204, 0.14), transparent 70%),
+    radial-gradient(52% 48% at 15% 88%, rgba(107, 99, 204, 0.12), transparent 70%),
+    #090b0f;
+}
+
+/* Stage #3: Smoked Aurora Jewel Finale mit zentralem Emerald-Sapphire-Indigo-Spotlight */
+.dark-stage-cta {
+  background:
+    radial-gradient(46% 48% at 50% 24%, rgba(40, 232, 196, 0.3), rgba(14, 155, 140, 0.16) 44%, transparent 72%),
+    radial-gradient(58% 58% at 24% 16%, rgba(51, 122, 204, 0.26), transparent 68%),
+    radial-gradient(58% 58% at 78% 20%, rgba(107, 99, 204, 0.26), transparent 68%),
+    radial-gradient(70% 50% at 50% 100%, rgba(14, 155, 140, 0.14), transparent 72%),
+    #090b0f;
 }
 
 .dark-stage-card {
-  background: rgba(21, 23, 28, 0.86);
+  background: linear-gradient(168deg, rgba(28, 32, 41, 0.84) 0%, rgba(19, 22, 29, 0.78) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
   border-radius: var(--radius-tile);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.075),
+    0 16px 36px -20px rgba(0, 0, 0, 0.65);
 }
 
 /* ===== Buttons (EINE gefüllte Hauptaktion — Kapsel wie .captnGlassProminent) ===== */
@@ -832,13 +1069,14 @@ body {
   }
 }
 
+/* Nutzt die eigenständige CSS-translate-Property, damit es additiv mit transform-Parallax zusammenspielt */
 @keyframes float-gentle {
   0%,
   100% {
-    transform: translateY(0px);
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-7px);
+    translate: 0 -7px;
   }
 }
 
@@ -855,6 +1093,178 @@ body {
 
 .animate-screen-in {
   animation: screen-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ===== Cursor-Tracking Specular Gloss (0 React Re-Renders) ===== */
+:where(.specular-surface) {
+  position: relative;
+  border-radius: var(--radius-card);
+}
+.specular-surface {
+  --mx: 50%;
+  --my: 50%;
+}
+.specular-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    440px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 32%,
+    transparent 66%
+  );
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.specular-surface:hover::after {
+  opacity: 1;
+}
+[data-theme="dark"] .specular-surface::after,
+.dark-stage .specular-surface::after,
+.dark-stage-duo .specular-surface::after,
+.dark-stage-cta .specular-surface::after {
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(40, 232, 196, 0.035) 34%,
+    transparent 68%
+  );
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .specular-surface::after {
+    display: none;
+  }
+}
+
+/* ===== Scroll Reveal Choreography (Apple Cubic-Bezier) ===== */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.988);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* ===== Sliding Liquid-Glass Pill Indicator (Apple Spring Physics) ===== */
+.sliding-tabs-track {
+  scrollbar-width: none;
+}
+.sliding-tabs-track::-webkit-scrollbar {
+  display: none;
+}
+.sliding-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: var(--radius-pill);
+  will-change: transform, width;
+  transition:
+    transform 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 180ms ease;
+}
+.sliding-pill-indicator[data-instant="true"] {
+  transition: none !important;
+}
+/* SSR / Pre-Hydration Fallback: aktive Pille sofort sichtbar ohne Sprung */
+.sliding-tabs-track[data-ready="false"] [role="tab"][aria-selected="true"] {
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 2px 10px -2px rgba(17, 19, 23, 0.12),
+    0 0 0 0.5px rgba(17, 19, 23, 0.055);
+}
+[data-theme="dark"] .sliding-tabs-track[data-ready="false"] [role="tab"][aria-selected="true"] {
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px -4px rgba(0, 0, 0, 0.52),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+.sliding-tabs-track[data-variant="dark-glass"][data-ready="false"]
+  [role="tab"][aria-selected="true"] {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.28),
+    0 6px 18px -4px rgba(0, 0, 0, 0.58),
+    0 0 0 0.5px rgba(255, 255, 255, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sliding-pill-indicator {
+    transition: none;
+  }
+}
+
+/* ===== Hero Spatial Parallax Layers (--hx, --hy, --scroll-shift) ===== */
+.hero-stage {
+  --hx: 0;
+  --hy: 0;
+  --scroll-shift: 0;
+}
+.hero-center-layer {
+  transform: translate3d(
+    calc(var(--hx, 0) * -5px),
+    calc(var(--hy, 0) * -4px + var(--scroll-shift, 0) * -10px),
+    0
+  );
+  will-change: transform;
+}
+.hero-left-layer {
+  transform: translate3d(
+    calc(var(--hx, 0) * 9px),
+    calc(var(--hy, 0) * 6px + var(--scroll-shift, 0) * 14px),
+    0
+  );
+  will-change: transform;
+}
+.hero-right-layer {
+  transform: translate3d(
+    calc(var(--hx, 0) * 9px),
+    calc(var(--hy, 0) * -5px + var(--scroll-shift, 0) * 18px),
+    0
+  );
+  will-change: transform;
+}
+.hero-lens-layer {
+  transform: translate3d(
+    calc(var(--hx, 0) * -10px),
+    calc(var(--hy, 0) * -7px + var(--scroll-shift, 0) * -14px),
+    0
+  );
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .hero-center-layer,
+  .hero-left-layer,
+  .hero-right-layer,
+  .hero-lens-layer {
+    transform: none !important;
+    will-change: auto;
+  }
 }
 
 /* Horizontale Scroll-Schiene auf Mobile */

@@ -14,8 +14,9 @@ npm run build   # vor jedem Push
 - `lib/site.ts` – App-Store-Link, Support-Adresse, **Preise und Abo-Limits**. Preise kommen aus App Store Connect, Limits aus `SubscriptionFeatureMatrix.swift` in der App. Ändert sich dort etwas, hier nachziehen.
 - `app/page.tsx` – Startseite mit allen Texten, Hero, Bento-Features, Preis-Vergleich und FAQ.
 - `components/AppExplorer.tsx`, `components/DuoShowcase.tsx`, `components/WatchShowcase.tsx` – interaktive iPhone-, iPhone-Duo- und Apple-Watch-Showcases (kalibrierte Titanium-Frames in `components/ui.tsx`).
+- `components/LiquidGlassCanvas.tsx`, `components/LiquidMotion.tsx`, `components/NutritionInstrument.tsx` – Three.js-WebGL-Liquid-Glass-Optik, Spring-Motion-Primitives und interaktives 240°-Nährwert-Instrument.
 - `app/app-datenschutz`, `app/app-nutzungsbedingungen` (sowie `app/datenschutz`, `app/impressum`) – die App-Rechtsseiten werden aus der App heraus verlinkt. Adressen nicht ändern.
-- `public/screens/v5`, `public/duo`, `public/brand` – aktuelle v5.0-App-Screens (iPhone & iPhone Duo) und Marken-Assets als WebP (Quelle: `Captn/app_store_connect/liquid_glass_2026_11`).
+- `public/screens/v5`, `public/duo`, `public/visuals`, `public/brand` – aktuelle v5.0-App-Screens (iPhone & iPhone Duo), Studio-Visuals und Marken-Assets als WebP (Quelle der Screens: `Captn/app_store_connect/liquid_glass_2026_11`).
 
 ## Design
 

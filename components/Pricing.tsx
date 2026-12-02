@@ -2,46 +2,29 @@
 
 import { useState, type CSSProperties } from "react";
 import { APP_STORE_URL, FEATURE_MATRIX, PLANS, type Billing } from "@/lib/site";
+import { SlidingTabs, SpecularSurface, type SlidingTabItem } from "./LiquidMotion";
 import { Check, ChevronDown } from "./ui";
+
+const BILLING_ITEMS: SlidingTabItem<Billing>[] = [
+  { id: "monthly", label: "Monatlich" },
+  { id: "yearly", label: "Jährlich", badge: "· bis −27 %" },
+];
 
 export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("yearly");
 
   return (
     <>
-      {/* Ebene 0 / Ebene 3: Segmented Pill Billing Switch */}
+      {/* Ebene 0 / Ebene 3: Segmented Pill Billing Switch mit Apple-Spring-Physik */}
       <div className="mt-10 flex justify-center">
-        <div
-          role="radiogroup"
-          aria-label="Abrechnungszeitraum"
-          className="well inline-flex items-center gap-1 !rounded-full p-1"
-        >
-          {(
-            [
-              ["monthly", "Monatlich"],
-              ["yearly", "Jährlich"],
-            ] as const
-          ).map(([value, label]) => {
-            const active = billing === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => setBilling(value)}
-                className={`min-h-10 rounded-full px-5 text-[13.5px] font-semibold transition-all duration-200 ${
-                  active ? "pill-active" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {label}
-                {value === "yearly" && (
-                  <span className="ml-1.5 text-[var(--accent-ink)]">· bis −27 %</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        <SlidingTabs
+          items={BILLING_ITEMS}
+          value={billing}
+          onChange={setBilling}
+          ariaLabel="Abrechnungszeitraum"
+          variant="well"
+          idPrefix="billing"
+        />
       </div>
 
       {/* 3 Skulpturale Tarif-Karten */}
@@ -49,17 +32,17 @@ export default function Pricing() {
         {PLANS.map((plan) => {
           const yearly = billing === "yearly";
           return (
-            <article
-              key={plan.id}
-              className={`flex flex-col p-7 sm:p-8 ${
-                plan.recommended ? "card-tinted" : "card"
-              }`}
-              style={
-                plan.recommended
-                  ? ({ "--tone": "var(--accent-ink)" } as CSSProperties)
-                  : undefined
-              }
-            >
+            <article key={plan.id} className="flex">
+              <SpecularSurface
+                className={`flex flex-1 flex-col p-7 sm:p-8 ${
+                  plan.recommended ? "card-tinted" : "card"
+                }`}
+                style={
+                  plan.recommended
+                    ? ({ "--tone": "var(--accent-ink)" } as CSSProperties)
+                    : undefined
+                }
+              >
               <div className="flex items-center justify-between gap-3">
                 <h3
                   className="display text-[22px]"
@@ -149,6 +132,7 @@ export default function Pricing() {
                     : `${plan.name} wählen`
                   : "Kostenlos laden"}
               </a>
+              </SpecularSurface>
             </article>
           );
         })}

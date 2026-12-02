@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { SlidingTabs, SpecularSurface, type SlidingTabItem } from "./LiquidMotion";
 import { Kicker, PhoneFrame } from "./ui";
 
+type ScreenTabId = "heute" | "training" | "workout" | "ernaehrung" | "fortschritt" | "coach";
+
 type ScreenTab = {
-  id: string;
+  id: ScreenTabId;
   label: string;
   kicker: string;
   title: string;
@@ -32,7 +35,7 @@ const TABS: ScreenTab[] = [
     description:
       "Morgens öffnen, sofort wissen, was ansteht: heutige Einheit samt Zielmuskulatur, Wochen-Check-in und deine offenen Tagesziele – klar geordnet ohne Scroll-Labyrinth.",
     tone: "var(--accent-ink)",
-    aura: "radial-gradient(65% 70% at 24% 16%, rgba(36, 158, 168, 0.22), transparent 72%), radial-gradient(55% 65% at 84% 24%, rgba(112, 102, 204, 0.16), transparent 72%)",
+    aura: "radial-gradient(62% 72% at 22% 18%, rgba(14, 155, 140, 0.28), transparent 72%), radial-gradient(54% 66% at 84% 22%, rgba(107, 99, 204, 0.21), transparent 72%), radial-gradient(46% 52% at 28% 78%, rgba(51, 122, 204, 0.14), transparent 70%)",
     src: "/screens/v5/heute.webp",
     alt: "Capt'n Heute-Ansicht mit Briefing, Push-Workout, Anatomiekarte und Wochen-Check-in",
     highlights: [
@@ -69,7 +72,7 @@ const TABS: ScreenTab[] = [
     description:
       "Abgestimmt auf Level, Equipment, Zeitbudget und körperliche Beschwerden. Kommt ein voller Tag dazwischen, verschiebst oder passt du Einheiten direkt an – jede Änderung bleibt nachvollziehbar.",
     tone: "var(--accent-ink)",
-    aura: "radial-gradient(65% 70% at 22% 18%, rgba(25, 153, 148, 0.22), transparent 72%), radial-gradient(55% 65% at 84% 28%, rgba(46, 112, 189, 0.16), transparent 72%)",
+    aura: "radial-gradient(64% 72% at 22% 18%, rgba(18, 156, 148, 0.28), transparent 72%), radial-gradient(54% 66% at 84% 26%, rgba(46, 112, 189, 0.21), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(14, 155, 140, 0.13), transparent 70%)",
     src: "/screens/v5/training.webp",
     alt: "Capt'n Trainings-Tab mit KI-Plan, Anatomie Vorder- und Rückseite, Übungsliste und Wochenkalender",
     highlights: [
@@ -105,7 +108,7 @@ const TABS: ScreenTab[] = [
     description:
       "Im Gym zählt Tempo ohne Ablenkung: Gewicht und Wiederholungen über die taktile Skala feinjustieren, mit einem Tipp abhaken – der Pausen-Chronograph startet sofort von selbst.",
     tone: "var(--nutrition-ink)",
-    aura: "radial-gradient(65% 70% at 24% 18%, rgba(41, 163, 107, 0.21), transparent 72%), radial-gradient(55% 65% at 82% 25%, rgba(36, 143, 143, 0.16), transparent 72%)",
+    aura: "radial-gradient(64% 72% at 24% 18%, rgba(32, 166, 108, 0.27), transparent 72%), radial-gradient(54% 66% at 82% 24%, rgba(28, 146, 146, 0.20), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(23, 143, 93, 0.13), transparent 70%)",
     src: "/screens/v5/workout.webp",
     alt: "Capt'n Live-Workout mit Bankdrücken, Satz-Tabelle, RIR, Vernier-Gewichtsregler und Pausen-Timer",
     highlights: [
@@ -137,7 +140,7 @@ const TABS: ScreenTab[] = [
     description:
       "Schreib einfach, was du gegessen hast, fotografier deinen Teller oder scann den Barcode. Dein Tagesbudget reagiert automatisch darauf, ob heute ein harter Trainingstag oder Ruhetag ist.",
     tone: "var(--nutrition-ink)",
-    aura: "radial-gradient(65% 70% at 22% 18%, rgba(61, 158, 102, 0.22), transparent 72%), radial-gradient(55% 65% at 84% 25%, rgba(46, 143, 107, 0.15), transparent 72%)",
+    aura: "radial-gradient(64% 72% at 22% 18%, rgba(46, 162, 102, 0.28), transparent 72%), radial-gradient(54% 66% at 84% 24%, rgba(36, 146, 114, 0.20), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(27, 130, 201, 0.12), transparent 70%)",
     src: "/screens/v5/ernaehrung.webp",
     alt: "Capt'n Ernährungs-Tab mit 240-Grad-Kalorien-Chronograph, Makros, Wasser-Tracker und Mahlzeiten-Leiste",
     highlights: [
@@ -174,7 +177,7 @@ const TABS: ScreenTab[] = [
     description:
       "Statt loser Zahlenreihen bündelt der Performance-Kompass Training, Ernährung und Zielkurs. Aus deinem realen Tempo berechnet Capt'n, wann Wunschgewicht oder Kraftziel erreicht sind.",
     tone: "var(--progress-ink)",
-    aura: "radial-gradient(65% 70% at 24% 18%, rgba(199, 122, 66, 0.21), transparent 72%), radial-gradient(55% 65% at 84% 24%, rgba(158, 82, 117, 0.14), transparent 72%)",
+    aura: "radial-gradient(64% 72% at 24% 18%, rgba(199, 122, 66, 0.27), transparent 72%), radial-gradient(54% 66% at 84% 24%, rgba(158, 82, 117, 0.19), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(181, 122, 0, 0.13), transparent 70%)",
     src: "/screens/v5/fortschritt.webp",
     alt: "Capt'n Fortschritt mit Performance-Kompass, Level 9, Kniebeugen-Rekord und Zielkurs-Prognose",
     secondaryScreen: {
@@ -217,7 +220,7 @@ const TABS: ScreenTab[] = [
     description:
       "Stell Fragen zu Technik, Protein oder Regeneration – oder lass direkt deinen Plan anpassen. Der Capt'n liest dein Training, deine Makros und deine Erholung mit und handelt auf deinen Tipp.",
     tone: "var(--coach-ink)",
-    aura: "radial-gradient(65% 70% at 24% 18%, rgba(122, 97, 199, 0.20), transparent 72%), radial-gradient(55% 65% at 84% 24%, rgba(77, 112, 204, 0.16), transparent 72%)",
+    aura: "radial-gradient(64% 72% at 24% 18%, rgba(114, 96, 206, 0.27), transparent 72%), radial-gradient(54% 66% at 84% 24%, rgba(56, 118, 204, 0.21), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(14, 155, 140, 0.13), transparent 70%)",
     src: "/screens/v5/coach.webp",
     alt: "Capt'n KI-Coach Ansicht mit Kontext-Impulsen, Trainings-Coach, Plan-Tuning und Wochen-Check-in",
     highlights: [
@@ -247,102 +250,93 @@ const TABS: ScreenTab[] = [
   },
 ];
 
+const TAB_ITEMS: SlidingTabItem<ScreenTabId>[] = TABS.map((item) => ({
+  id: item.id,
+  label: item.label,
+  icon: item.icon,
+  tone: item.tone,
+}));
+
+type SecondaryMode = "primary" | "secondary";
+
 export default function AppExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [showSecondary, setShowSecondary] = useState(false);
+  const [secondaryMode, setSecondaryMode] = useState<SecondaryMode>("primary");
 
   const tab = TABS[activeIndex];
+  const showSecondary = secondaryMode === "secondary";
   const currentSrc = showSecondary && tab.secondaryScreen ? tab.secondaryScreen.src : tab.src;
   const currentAlt = showSecondary && tab.secondaryScreen ? tab.secondaryScreen.alt : tab.alt;
 
   function selectTab(idx: number) {
     setActiveIndex(idx);
-    setShowSecondary(false);
+    setSecondaryMode("primary");
+  }
+
+  function selectTabById(id: ScreenTabId) {
+    const idx = TABS.findIndex((t) => t.id === id);
+    if (idx !== -1) {
+      selectTab(idx);
+    }
   }
 
   function step(delta: number) {
     setActiveIndex((prev) => (prev + delta + TABS.length) % TABS.length);
-    setShowSecondary(false);
+    setSecondaryMode("primary");
   }
 
   return (
     <div className="mt-12 md:mt-14">
-      {/* Ebene 3: Schwebende Liquid-Glass-Tab-Leiste (spiegelt iOS 26 4+1 Navigation) */}
+      {/* Ebene 3: Schwebende Liquid-Glass-Tab-Leiste mit Apple-Spring-Sliding-Pill */}
       <div className="flex justify-center">
-        <div
-          role="tablist"
-          aria-label="App-Bereiche entdecken"
-          className="liquid-glass inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1.5"
-          style={{ scrollbarWidth: "none" }}
-        >
-          {TABS.map((item, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                id={`tab-${item.id}`}
-                aria-selected={active}
-                aria-controls={`panel-${item.id}`}
-                onClick={() => selectTab(idx)}
-                className={`inline-flex flex-none items-center gap-2 rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-all duration-200 ${
-                  active ? "pill-active" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-                }`}
-                style={active ? { color: item.tone } : undefined}
-              >
-                <span className="flex-none">{item.icon}</span>
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <SlidingTabs
+          items={TAB_ITEMS}
+          value={tab.id}
+          onChange={selectTabById}
+          ariaLabel="App-Bereiche entdecken"
+          variant="glass"
+          idPrefix="explorer"
+        />
       </div>
 
       {/* Hauptbühne: Links echtes iPhone auf adaptiver Aura, rechts skulpturale Info-Karte */}
       <div
-        id={`panel-${tab.id}`}
+        id={`explorer-panel-${tab.id}`}
         role="tabpanel"
-        aria-labelledby={`tab-${tab.id}`}
-        className="card relative mt-8 overflow-hidden p-6 sm:p-10 lg:p-12"
+        aria-labelledby={`explorer-tab-${tab.id}`}
+        className="mt-8"
       >
-        {/* Adaptiver Ambient-Aura-Hintergrund (1:1 CaptnAmbient) */}
-        <div
-          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-          style={{ background: tab.aura }}
-          aria-hidden="true"
-        />
+        <SpecularSurface className="card relative overflow-hidden p-6 sm:p-10 lg:p-12">
+          {/* Adaptiver Ambient-Aura-Hintergrund (1:1 CaptnAmbient) */}
+          <div
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{ background: tab.aura }}
+            aria-hidden="true"
+          />
 
-        <div className="relative grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-          {/* Linke Spalte: Original-App-Screenshot im Titanium-Rahmen */}
-          <div className="flex flex-col items-center">
-            {tab.secondaryScreen && (
-              <div className="well mb-5 inline-flex items-center gap-1 !rounded-full p-1">
-                <button
-                  type="button"
-                  onClick={() => setShowSecondary(false)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    !showSecondary ? "pill-active" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-                  }`}
-                >
-                  {tab.secondaryScreen.primaryLabel}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowSecondary(true)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    showSecondary ? "pill-active" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
-                  }`}
-                >
-                  {tab.secondaryScreen.secondaryLabel}
-                </button>
+          <div className="relative grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+            {/* Linke Spalte: Original-App-Screenshot im Titanium-Rahmen */}
+            <div className="flex flex-col items-center">
+              {tab.secondaryScreen && (
+                <div className="mb-5 flex justify-center">
+                  <SlidingTabs<SecondaryMode>
+                    items={[
+                      { id: "primary", label: tab.secondaryScreen.primaryLabel },
+                      { id: "secondary", label: tab.secondaryScreen.secondaryLabel },
+                    ]}
+                    value={secondaryMode}
+                    onChange={setSecondaryMode}
+                    ariaLabel="Fortschritt-Ansicht wechseln"
+                    variant="well"
+                    idPrefix="fortschritt-sub"
+                  />
+                </div>
+              )}
+
+              <div key={currentSrc} className="animate-screen-in">
+                <PhoneFrame src={currentSrc} alt={currentAlt} width={282} />
               </div>
-            )}
-
-            <div key={currentSrc} className="animate-screen-in">
-              <PhoneFrame src={currentSrc} alt={currentAlt} width={282} />
             </div>
-          </div>
 
           {/* Rechte Spalte: Strukturierte RonDesignLab-Detailkarte */}
           <div
@@ -447,7 +441,8 @@ export default function AppExplorer() {
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </SpecularSurface>
       </div>
     </div>
   );
