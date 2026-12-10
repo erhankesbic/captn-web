@@ -16,7 +16,7 @@ export default function AppDatenschutzPage() {
       {/* ══════════════ DEUTSCH ══════════════ */}
       <div>
         <h1>Datenschutzerklärung der Capt&apos;n-App</h1>
-        <p>Stand: 28. Oktober 2026 · <a href="#en">English version below</a></p>
+        <p>Stand: 10. Dezember 2026 · <a href="#en">English version below</a></p>
         <p>
           Diese Erklärung gilt für die App Capt&apos;n für iPhone und Apple Watch. Für die Website gilt die{" "}
           <a href="/datenschutz">Datenschutzerklärung der Website</a>.
@@ -46,8 +46,20 @@ export default function AppDatenschutzPage() {
             Ernährungsvorlieben, Schlaf- und Alltagsgewohnheiten.
           </li>
           <li>
-            <strong>Trainings- und Ernährungsdaten:</strong> Trainings- und Ernährungspläne, Workouts mit Sätzen,
-            Gewichten und Anstrengung (RIR), Mahlzeiten, Wasser, Ziele, Streaks und Erfolge.
+            <strong>Trainings-, Ernährungs- und Mikronährstoffdaten:</strong> Trainings- und Ernährungspläne, Workouts
+            mit Sätzen, Gewichten und Anstrengung (RIR), Mahlzeiten, Wasser, Ziele, Streaks und Erfolge sowie
+            Mikronährstoffe (Vitamine, Mineralstoffe, Ballaststoffe, Fettsäuren) und Nahrungsergänzungsmittel
+            (Supplement-Vorlagen und -Einträge) aus Barcode-Scans, Lebensmitteldatenbanken (Open Food Facts, USDA
+            FoodData Central), manuellen Eingaben oder KI-Schätzungen.
+          </li>
+          <li>
+            <strong>Optionales Zyklus-Tracking (Art. 9 Abs. 2 lit. a DSGVO):</strong> Nur wenn du das Zyklus-Tracking
+            ausdrücklich aktivierst, verarbeiten wir freiwillige Angaben zu Blutungen, Zyklusphasen, Symptomen,
+            Energie und Stimmung, Basaltemperatur oder Handgelenkstemperatur, optionalen Biomarkern (z. B. LH-Tests,
+            Zervixschleim) sowie deinen Notizen. Ein Diskret-Modus schützt sensible Begriffe auf dem Bildschirm und bei
+            der Sprachausgabe. Eine Weitergabe an KI-Coaching (OpenAI) erfolgt ausschließlich mit deiner gesonderten
+            Einwilligung in den Zyklus-Einstellungen. Zyklusdaten werden niemals an Analyse- oder Werbe-SDKs (PostHog,
+            RevenueCat) übermittelt und lassen sich jederzeit per 1-Tap exportieren oder vollständig löschen.
           </li>
           <li>
             <strong>Inhalte, die du eingibst:</strong> Fragen an den Coach und Mahlzeiten-Beschreibungen. Essensfotos
@@ -55,11 +67,24 @@ export default function AppDatenschutzPage() {
             deinem Gerät.
           </li>
           <li>
-            <strong>Apple Health (optional):</strong> Mit deiner Freigabe liest die App Schritte, aktive Kalorien,
-            Gewicht, Ruhepuls, Herzfrequenzvariabilität (HRV) und Schlaf. Die Apple-Watch-App liest während eines
-            Workouts Herzfrequenz und aktive Kalorien. Capt&apos;n schreibt Gewicht, Workouts und aktive Kalorien
-            zurück. Gelesene Werte werden mit deinem Konto synchronisiert, damit Briefing, Trainingsbereitschaft und
-            Pläne sie nutzen können.
+            <strong>Mikrofon, Spracherkennung und Sprachausgabe (Capt&apos;n Voice):</strong> Spracheingaben und das
+            App-weite Diktieren werden direkt auf deinem Gerät über Apples On-Device-Spracherkennung verarbeitet
+            (insbesondere zwingend lokal für sensible Gesundheits- und Zyklusnotizen). Es werden keine
+            Roh-Audiodateien auf unsere Server hochgeladen oder gespeichert. Wenn du im Capt&apos;n Voice-Modus
+            sprichst oder Coach-Antworten vorlesen lässt, wird der generierte Antworttext zur natürlichen Vertonung an
+            OpenAI übermittelt und ohne dauerhafte Speicherung abgespielt – alternativ kannst du in den
+            App-Einstellungen jederzeit die rein lokale iOS-Gerätestimme wählen.
+          </li>
+          <li>
+            <strong>Apple Health (optional):</strong> Mit deiner jeweiligen Einzel-Freigabe liest die App Schritte,
+            aktive Kalorien, Gewicht, Ruhepuls, Herzfrequenzvariabilität (HRV), Schlaf sowie – sofern von dir aktiviert
+            – Zyklusdaten (Menstruationsfluss, Symptome, Basaltemperatur und Handgelenkstemperatur) und
+            Ernährungs-Mikronährstoffe. Die Apple-Watch-App liest während eines Workouts Herzfrequenz und aktive
+            Kalorien. Mit deiner Schreib-Freigabe schreibt Capt&apos;n Gewicht, Workouts, aktive Kalorien sowie optional
+            Zyklus-Einträge und bis zu 19 Ernährungs-Mikronährstoffe (Vitamine, Mineralstoffe, Ballaststoffe u. a.)
+            zurück. Gelesene Werte werden mit deinem Konto synchronisiert, damit Briefing, Trainingsbereitschaft,
+            Nährstoff-Übersichten und Pläne sie nutzen können. Daten aus Apple Health werden niemals für Werbung oder
+            Nutzungsanalyse verwendet.
           </li>
           <li>
             <strong>Abo:</strong> Abo-Stufe, Laufzeit und Kaufbelege. Die Zahlung selbst wickelt Apple ab; wir
@@ -79,20 +104,30 @@ export default function AppDatenschutzPage() {
             lit. b DSGVO).
           </li>
           <li>
-            <strong>Gesundheitsdaten</strong> – Angaben zu Körper, Beschwerden, Ernährung, Schlaf und die Werte aus
-            Apple Health sind besondere Kategorien personenbezogener Daten. Wir verarbeiten sie nur mit deiner
-            ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du bei der Registrierung und mit der Freigabe
-            in Apple Health erteilst. Du kannst sie jederzeit widerrufen: den Zugriff auf Apple Health in den
+            <strong>Gesundheits- und Zyklusdaten</strong> – Angaben zu Körper, Beschwerden, Ernährung, Mikronährstoffen,
+            Schlaf, optionale Zyklus- und Symptomdaten sowie Werte aus Apple Health sind besondere Kategorien
+            personenbezogener Daten. Wir verarbeiten sie ausschließlich mit deiner ausdrücklichen Einwilligung
+            (Art. 9 Abs. 2 lit. a DSGVO), die du bei der Registrierung, bei der Aktivierung des Zyklus-Trackings,
+            gesondert für das Zyklus-KI-Coaching sowie mit der Freigabe in Apple Health erteilst. Du kannst jede
+            Einwilligung jederzeit widerrufen: Zyklus-KI-Coaching oder Zyklus-Tracking direkt in den
+            Zyklus-Einstellungen deaktivieren bzw. alle Zyklusdaten dort löschen, den Zugriff auf Apple Health in den
             iOS-Einstellungen entziehen oder dein Konto löschen.
+          </li>
+          <li>
+            <strong>Mikrofon und Spracherkennung</strong> – Zugriff erfolgt nur nach deiner Freigabe in iOS und
+            ausschließlich, wenn du aktiv auf ein Mikrofon-Symbol oder „Mit Capt&apos;n sprechen“ tippst
+            (Art. 6 Abs. 1 lit. a DSGVO). Widerruf jederzeit in den iOS-Einstellungen.
           </li>
           <li>
             <strong>Benachrichtigungen</strong> – nur, wenn du sie in iOS erlaubst (Art. 6 Abs. 1 lit. a DSGVO).
           </li>
           <li>
-            <strong>Nutzungsanalyse</strong> – Auswertung der Nutzungsereignisse aus Abschnitt 2, verknüpft mit deiner
-            Nutzer-ID, um die App zu verbessern und Fehler zu finden. Nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a
-            DSGVO, § 25 Abs. 1 TDDDG), die du im Onboarding oder in einer einmaligen Abfrage erteilst. Ohne Einwilligung
-            verlässt kein Ereignis dein Gerät. Widerruf jederzeit unter Profil › Einstellungen › Nutzungsanalyse.
+            <strong>Nutzungsanalyse</strong> – Auswertung der allgemeinen Nutzungsereignisse aus Abschnitt 2, verknüpft
+            mit deiner Nutzer-ID, um die App zu verbessern und Fehler zu finden. Nur mit deiner Einwilligung (Art. 6
+            Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du im Onboarding oder in einer einmaligen Abfrage erteilst.
+            Ohne Einwilligung verlässt kein Ereignis dein Gerät. Gesundheits-, Apple-Health-, Zyklus-, Mikronährstoff-
+            und Sprachdaten werden niemals an PostHog oder RevenueCat übermittelt. Widerruf jederzeit unter Profil ›
+            Einstellungen › Nutzungsanalyse.
           </li>
           <li>
             <strong>Passwort zurücksetzen</strong> – Versand des Codes per E-Mail: Vertragserfüllung.
@@ -108,24 +143,29 @@ export default function AppDatenschutzPage() {
           </li>
           <li>
             <strong>OpenAI, L.L.C.</strong> (USA) – KI für Trainings- und Ernährungspläne, Coach-Antworten, Briefing,
-            Wochen-Check-in, Fortschrittsanalyse sowie Text- und Fotoerkennung von Mahlzeiten. Übermittelt werden die
-            Daten, die die jeweilige Aufgabe braucht: zum Beispiel Profil- und Gesundheitsdaten, Trainings- und
-            Ernährungsverlauf, Werte aus Apple Health, dein Vorname, deine Nachricht oder das Essensfoto.
+            Wochen-Check-in, Fortschritts- und Nährstoffanalysen, Text- und Fotoerkennung von Mahlzeiten sowie – sofern
+            du eine Cloud-Stimme nutzt – die Sprachausgabe (Text-to-Speech) der generierten Coach-Antworten.
+            Übermittelt werden nur die für die jeweilige Aufgabe erforderlichen Daten (z. B. Profil- und
+            Gesundheitsdaten, Trainings-, Ernährungs- und Mikronährstoffverlauf, Werte aus Apple Health, dein Vorname,
+            deine Nachricht oder das Essensfoto). Zyklusdaten werden nur übermittelt, wenn du das Zyklus-KI-Coaching
+            ausdrücklich aktiviert hast. Es werden keine rohen Mikrofon-Sprachaufnahmen an OpenAI gesendet und keine
+            generierten Audiodateien dauerhaft gespeichert.
           </li>
           <li>
             <strong>RevenueCat, Inc.</strong> (USA) – Verwaltung der Abos. Übermittelt werden deine Nutzer-ID und
-            Kaufinformationen von Apple.
+            Kaufinformationen von Apple (keine Gesundheits-, Zyklus- oder Sprachdaten).
           </li>
           <li>
             <strong>PostHog, Inc.</strong> (Server in der EU) – Auswertung der Nutzungsereignisse, verknüpft mit deiner
-            Nutzer-ID; nur mit deiner Einwilligung.
+            Nutzer-ID; nur mit deiner Einwilligung (keine Gesundheits-, Apple-Health-, Zyklus- oder Sprachdaten).
           </li>
           <li>
             <strong>Resend, Inc.</strong> (USA) – Versand der E-Mail zum Zurücksetzen des Passworts.
           </li>
           <li>
-            <strong>Apple Inc.</strong> – „Mit Apple anmelden“, Käufe im App Store, Push-Benachrichtigungen und Apple
-            Health. Dafür gelten zusätzlich die Datenschutzbestimmungen von Apple.
+            <strong>Apple Inc.</strong> – „Mit Apple anmelden“, Käufe im App Store, Push-Benachrichtigungen,
+            On-Device-Spracherkennung (Apple Speech) und Apple Health. Dafür gelten zusätzlich die
+            Datenschutzbestimmungen von Apple.
           </li>
         </ul>
         <p>
@@ -139,11 +179,14 @@ export default function AppDatenschutzPage() {
 
         <h2>5. Speicherdauer und Löschung</h2>
         <p>
-          Wir speichern deine Daten, solange dein Konto besteht. Unter Profil › Account löschen löschst du dein Konto
-          jederzeit selbst. Dabei entfernen wir sofort alle in Abschnitt 2 genannten Daten aus unserer Datenbank,
-          einschließlich hochgeladener Essensfotos. Auf Anfrage per E-Mail löschen wir auch die Nutzungsereignisse bei
-          PostHog. Was Capt&apos;n in Apple Health geschrieben hat, verwaltest du dort selbst. Gesetzliche
-          Aufbewahrungspflichten (zum Beispiel für Belege) bleiben unberührt.
+          Wir speichern deine Daten, solange dein Konto besteht. Optionale Zyklusdaten kannst du jederzeit gesondert in
+          den Zyklus-Einstellungen per 1-Tap exportieren oder vollständig löschen. Unter Profil › Account löschen
+          löschst du dein Konto jederzeit selbst; dabei entfernen wir sofort alle in Abschnitt 2 genannten Daten aus
+          unserer Datenbank, einschließlich hochgeladener Essensfotos, Supplement- und Mikronährstoffdaten sowie aller
+          Zyklusdaten. Mikrofon-Audiodaten und generierte Sprachausgaben werden weder auf dem Gerät noch auf unseren
+          Servern dauerhaft gespeichert. Auf Anfrage per E-Mail löschen wir auch die Nutzungsereignisse bei PostHog.
+          Was Capt&apos;n in Apple Health geschrieben hat, verwaltest du dort selbst. Gesetzliche Aufbewahrungspflichten
+          (zum Beispiel für Belege) bleiben unberührt.
         </p>
 
         <h2>6. Sicherheit</h2>
@@ -152,10 +195,12 @@ export default function AppDatenschutzPage() {
           wir nur als Hash.
         </p>
 
-        <h2>7. Keine automatisierten Entscheidungen</h2>
+        <h2>7. Keine automatisierten Entscheidungen &amp; kein Medizinprodukt</h2>
         <p>
-          Die KI macht Vorschläge für Training und Ernährung. Es gibt keine automatisierte Entscheidung mit rechtlicher
-          oder ähnlich erheblicher Wirkung im Sinne von Art. 22 DSGVO. Capt&apos;n ersetzt keine ärztliche Beratung.
+          Die KI macht Vorschläge für Training, Ernährung und Wohlbefinden. Es gibt keine automatisierte Entscheidung
+          mit rechtlicher oder ähnlich erheblicher Wirkung im Sinne von Art. 22 DSGVO. Capt&apos;n ist kein
+          Medizinprodukt, ersetzt keine ärztliche Beratung, Diagnose oder Blutuntersuchung und eignet sich nicht als
+          Verhütungsmethode.
         </p>
 
         <h2>8. Deine Rechte</h2>
@@ -178,7 +223,7 @@ export default function AppDatenschutzPage() {
       {/* ══════════════ ENGLISH ══════════════ */}
       <div id="en">
         <h1>Privacy Policy – Capt&apos;n App</h1>
-        <p>Last updated: October 28, 2026</p>
+        <p>Last updated: December 10, 2026</p>
         <p>
           This policy applies to the Capt&apos;n app for iPhone and Apple Watch. The German version above is
           authoritative.
@@ -208,18 +253,40 @@ export default function AppDatenschutzPage() {
             habits.
           </li>
           <li>
-            <strong>Training and nutrition data:</strong> training and meal plans, workouts with sets, weights and
-            effort (RIR), meals, water, goals, streaks and achievements.
+            <strong>Training, nutrition and micronutrient data:</strong> training and meal plans, workouts with sets,
+            weights and effort (RIR), meals, water, goals, streaks and achievements, as well as micronutrients
+            (vitamins, minerals, fiber, fatty acids) and dietary supplements (supplement templates and logs) sourced
+            from barcode scans, food databases (Open Food Facts, USDA FoodData Central), manual entries or AI
+            estimates.
+          </li>
+          <li>
+            <strong>Optional cycle tracking (Art. 9(2)(a) GDPR):</strong> only if you explicitly enable Cycle Tracking,
+            we process voluntary entries on bleeding, cycle phases, symptoms, energy and mood, basal body or wrist
+            temperature, optional biomarkers (e.g. LH tests, cervical mucus) and personal notes. Discreet Mode shields
+            sensitive terms on screen and during voice playback. Cycle data is sent to AI coaching (OpenAI) solely with
+            your separate opt-in in Cycle Settings, is never shared with analytics or advertising SDKs (PostHog,
+            RevenueCat), and can be exported or permanently deleted in one tap at any time.
           </li>
           <li>
             <strong>Content you enter:</strong> questions to the coach and meal descriptions. Food photos for image
             analysis are uploaded and stored with the meal. Progress photos stay on your device only.
           </li>
           <li>
-            <strong>Apple Health (optional):</strong> with your permission the app reads steps, active energy, weight,
-            resting heart rate, heart rate variability (HRV) and sleep. The Apple Watch app reads heart rate and active
-            energy during a workout. Capt&apos;n writes weight, workouts and active energy back. Values read are synced
-            with your account so the briefing, training readiness and plans can use them.
+            <strong>Microphone, speech recognition and voice output (Capt&apos;n Voice):</strong> voice input and
+            app-wide dictation run directly on your device via Apple on-device speech recognition (strictly on-device
+            for sensitive health and cycle notes). No raw audio recordings are uploaded to or stored on our servers.
+            When using Capt&apos;n Voice mode or reading coach replies aloud, the generated reply text (unless you
+            select the local on-device iOS voice) is sent to OpenAI for natural text-to-speech playback without
+            persistent audio storage.
+          </li>
+          <li>
+            <strong>Apple Health (optional):</strong> with your individual permissions, the app reads steps, active
+            energy, weight, resting heart rate, heart rate variability (HRV), sleep and—if you opt in—cycle data
+            (menstrual flow, symptoms, basal body and wrist temperature) and dietary micronutrients. The Apple Watch
+            app reads heart rate and active energy during a workout. With write permission, Capt&apos;n writes back
+            weight, workouts, active energy and optionally cycle entries and up to 19 dietary micronutrients (vitamins,
+            minerals, fiber, etc.). Values read are synced with your account so the briefing, training readiness,
+            nutrient summaries and plans can use them. Apple Health data is never used for advertising or analytics.
           </li>
           <li>
             <strong>Subscription:</strong> tier, term and purchase receipts. Payment is handled by Apple; we receive no
@@ -238,19 +305,27 @@ export default function AppDatenschutzPage() {
             (Art. 6(1)(b) GDPR).
           </li>
           <li>
-            <strong>Health data</strong> – body, complaints, nutrition, sleep and Apple Health values are special
-            categories of personal data. We process them only with your explicit consent (Art. 9(2)(a) GDPR), given at
-            sign-up and when granting Apple Health access. You can withdraw it at any time by revoking Apple Health
-            access in iOS Settings or deleting your account.
+            <strong>Health and cycle data</strong> – body, complaints, nutrition, micronutrients, sleep, optional cycle
+            and symptom data and Apple Health values are special categories of personal data. We process them strictly
+            with your explicit consent (Art. 9(2)(a) GDPR), given at sign-up, when activating Cycle Tracking,
+            separately for Cycle AI Coaching and when granting Apple Health permissions. You may withdraw consent at
+            any time by disabling or deleting Cycle data in Cycle Settings, revoking Apple Health access in iOS
+            Settings, or deleting your account.
+          </li>
+          <li>
+            <strong>Microphone and speech recognition</strong> – accessed only after your iOS permission and solely
+            when you actively tap a microphone icon or “Talk to Capt&apos;n” (Art. 6(1)(a) GDPR). Revoke at any time in
+            iOS Settings.
           </li>
           <li>
             <strong>Notifications</strong> – only if you allow them in iOS (Art. 6(1)(a) GDPR).
           </li>
           <li>
-            <strong>Usage analytics</strong> – analysis of the usage events listed in section 2, linked to your user ID,
-            to improve the app and fix bugs. Only with your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), given during
-            onboarding or in a one-time prompt. Without consent no event leaves your device. Withdraw at any time under
-            Profile › Settings › Usage analytics.
+            <strong>Usage analytics</strong> – analysis of the general usage events listed in section 2, linked to your
+            user ID, to improve the app and fix bugs. Only with your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG),
+            given during onboarding or in a one-time prompt. Without consent no event leaves your device. Health, Apple
+            Health, cycle, micronutrient and voice data are never sent to PostHog or RevenueCat. Withdraw at any time
+            under Profile › Settings › Usage analytics.
           </li>
           <li>
             <strong>Password reset</strong> – sending the code by email: performance of contract.
@@ -265,23 +340,27 @@ export default function AppDatenschutzPage() {
           </li>
           <li>
             <strong>OpenAI, L.L.C.</strong> (USA) – AI for training and meal plans, coach replies, briefing, weekly
-            check-in, progress analysis and recognising meals from text and photos. We send what each task needs, e.g.
-            profile and health data, training and nutrition history, Apple Health values, your first name, your message
-            or the food photo.
+            check-in, progress and nutrient analyses, recognising meals from text and photos and—when using a cloud
+            voice—synthesising generated coach replies to speech (text-to-speech). We send only what each task needs
+            (e.g. profile and health data, training, nutrition and micronutrient history, Apple Health values, your
+            first name, your message or the food photo). Cycle data is transmitted only if you have explicitly enabled
+            Cycle AI Coaching. No raw microphone recordings are sent to OpenAI and no generated audio files are stored
+            permanently.
           </li>
           <li>
-            <strong>RevenueCat, Inc.</strong> (USA) – subscription management (user ID and Apple purchase information).
+            <strong>RevenueCat, Inc.</strong> (USA) – subscription management (user ID and Apple purchase information;
+            no health, cycle or voice data).
           </li>
           <li>
-            <strong>PostHog, Inc.</strong> (servers in the EU) – analysis of usage events linked to your user ID; only with
-            your consent.
+            <strong>PostHog, Inc.</strong> (servers in the EU) – analysis of usage events linked to your user ID; only
+            with your consent (no health, Apple Health, cycle or voice data).
           </li>
           <li>
             <strong>Resend, Inc.</strong> (USA) – sending password reset emails.
           </li>
           <li>
-            <strong>Apple Inc.</strong> – Sign in with Apple, App Store purchases, push notifications and Apple Health;
-            Apple&apos;s privacy policy applies in addition.
+            <strong>Apple Inc.</strong> – Sign in with Apple, App Store purchases, push notifications, on-device speech
+            recognition (Apple Speech) and Apple Health; Apple&apos;s privacy policy applies in addition.
           </li>
         </ul>
         <p>
@@ -292,10 +371,13 @@ export default function AppDatenschutzPage() {
 
         <h2>5. Retention and deletion</h2>
         <p>
-          We keep your data for as long as your account exists. Under Profile › Delete account you can delete your
-          account at any time; all data listed in section 2, including uploaded food photos, is removed from our
-          database immediately. On request by email we also delete your usage events at PostHog. Data Capt&apos;n wrote to Apple
-          Health is managed by you there. Statutory retention obligations remain unaffected.
+          We keep your data for as long as your account exists. Optional cycle data can be exported or permanently
+          deleted separately in one tap inside Cycle Settings at any time. Under Profile › Delete account you can
+          delete your account at any time; all data listed in section 2, including uploaded food photos, supplement and
+          micronutrient logs and all cycle data, is removed from our database immediately. Microphone audio and
+          synthesised speech output are never stored persistently on your device or our servers. On request by email we
+          also delete your usage events at PostHog. Data Capt&apos;n wrote to Apple Health is managed by you there.
+          Statutory retention obligations remain unaffected.
         </p>
 
         <h2>6. Security</h2>
@@ -304,10 +386,11 @@ export default function AppDatenschutzPage() {
           only as hashes.
         </p>
 
-        <h2>7. No automated decisions</h2>
+        <h2>7. No automated decisions &amp; not a medical device</h2>
         <p>
-          The AI makes suggestions for training and nutrition. There is no automated decision with legal or similarly
-          significant effect within the meaning of Art. 22 GDPR. Capt&apos;n does not replace medical advice.
+          The AI makes suggestions for training, nutrition and wellness. There is no automated decision with legal or
+          similarly significant effect within the meaning of Art. 22 GDPR. Capt&apos;n is not a medical device, does
+          not replace medical advice, diagnosis or blood testing, and is not intended as a method of contraception.
         </p>
 
         <h2>8. Your rights</h2>

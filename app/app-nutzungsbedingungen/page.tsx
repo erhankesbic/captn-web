@@ -19,7 +19,7 @@ export default function AppNutzungsbedingungenPage() {
               Nutzungsbedingungen der Captn App
             </h1>
             <p>
-              Zuletzt aktualisiert: 16. Februar 2026
+              Zuletzt aktualisiert: 10. Dezember 2026
             </p>
           </div>
 
@@ -39,12 +39,40 @@ export default function AppNutzungsbedingungenPage() {
             <p>
               Captn ist eine KI-gestützte Fitness- und Ernährungs-App, die
               personalisierte Trainings- und Ernährungspläne erstellt,
-              Mahlzeiten per Foto analysiert und den Fortschritt verfolgt.
+              Mahlzeiten per Foto, Text, Sprache oder Barcode erfasst,
+              Mikronährstoffe und Supplements übersichtlich darstellt sowie
+              optionales Zyklus-Tracking und einen Sprach-Coach (Capt&apos;n
+              Voice) bietet.
             </p>
             <p>
-              Die App ersetzt keine ärztliche Beratung. Konsultiere vor
-              Beginn eines Trainingsprogramms deinen Arzt, insbesondere bei
-              gesundheitlichen Einschränkungen.
+              <strong>Kein Medizinprodukt &amp; keine ärztliche Beratung:</strong>{" "}
+              Die App dient ausschließlich der allgemeinen Fitness-,
+              Ernährungs- und Wellness-Orientierung und ersetzt keine ärztliche
+              Beratung, Diagnose oder Behandlung. Konsultiere vor Beginn eines
+              Trainingsprogramms oder bei gesundheitlichen Beschwerden eine
+              Ärztin oder einen Arzt.
+            </p>
+            <p>
+              <strong>Zyklus-Tracking – keine Verhütungsmethode:</strong> Das
+              optionale Zyklus- und Symptom-Tracking ist ein reines Wellness-
+              und Trainings-Hilfsmittel. Es ist kein Medizinprodukt, stellt
+              keine medizinischen Diagnosen und ist ausdrücklich{" "}
+              <strong>nicht</strong> als Verhütungsmethode oder zur
+              Fruchtbarkeitsdiagnostik geeignet. Bei starken Schmerzen,
+              ungewöhnlichen oder länger ausbleibenden Blutungen wende dich
+              bitte an eine Ärztin oder einen Arzt.
+            </p>
+            <p>
+              <strong>
+                Mikronährstoffe &amp; Supplements – Ernährungsschätzung statt
+                Labordiagnostik:
+              </strong>{" "}
+              Angezeigte Mikronährstoff-Werte, Abdeckungs-Scores und
+              Referenzwerte (u. a. nach D-A-CH / EFSA) beruhen auf
+              Lebensmitteldatenbanken, Produktangaben, Supplement-Einträgen oder
+              KI-Schätzungen. Sie stellen keine medizinische Diagnose eines
+              Nährstoffmangels dar und ersetzen keine ärztliche
+              Blutuntersuchung oder individuelle medizinische Beratung.
             </p>
           </section>
 
@@ -74,10 +102,12 @@ export default function AppNutzungsbedingungenPage() {
               4. KI-generierte Inhalte
             </h2>
             <p>
-              Trainings- und Ernährungspläne sowie Nährwertanalysen werden von
-              KI erstellt. Diese Inhalte dienen als Orientierung und können
-              Ungenauigkeiten enthalten. Wir übernehmen keine Haftung für
-              KI-generierte Empfehlungen.
+              Trainings- und Ernährungspläne, Coach-Antworten (Text und
+              Sprache), Nährwert- und Mikronährstoffanalysen sowie optionale
+              Zyklus-Hinweise werden teilweise mithilfe von KI erstellt. Diese
+              Inhalte dienen ausschließlich als Orientierung und können
+              Ungenauigkeiten enthalten. Sie ersetzen keine ärztliche Beratung;
+              wir übernehmen keine Haftung für KI-generierte Empfehlungen.
             </p>
           </section>
 
@@ -166,7 +196,7 @@ export default function AppNutzungsbedingungenPage() {
               Terms of Use – Captn App
             </h1>
             <p>
-              Last updated: February 16, 2026
+              Last updated: December 10, 2026
             </p>
           </div>
 
@@ -184,13 +214,37 @@ export default function AppNutzungsbedingungenPage() {
             </h2>
             <p>
               Captn is an AI-powered fitness and nutrition app that creates
-              personalized training and nutrition plans, analyzes meals via
-              photo, and tracks your progress.
+              personalized training and nutrition plans, logs meals via photo,
+              text, voice or barcode, tracks micronutrients and supplements, and
+              offers optional cycle tracking as well as a conversational voice
+              coach (Capt&apos;n Voice).
             </p>
             <p>
-              The app does not replace medical advice. Consult your doctor
-              before starting any training program, especially if you have
-              health conditions.
+              <strong>Not a medical device &amp; no medical advice:</strong> The
+              app is intended solely for general fitness, nutrition, and
+              wellness guidance and does not replace medical advice, diagnosis,
+              or treatment. Consult a qualified healthcare professional before
+              starting a training program or if you have health concerns.
+            </p>
+            <p>
+              <strong>Cycle tracking – not for contraception:</strong> Optional
+              cycle and symptom tracking is for general wellness and training
+              context only. It is not a medical device, does not provide medical
+              diagnoses, and must <strong>not</strong> be used as a method of
+              contraception or fertility diagnosis. Please consult a physician
+              if you experience severe pain, unusual bleeding, or prolonged
+              absence of periods.
+            </p>
+            <p>
+              <strong>
+                Micronutrients &amp; supplements – dietary estimates, not blood
+                diagnostics:
+              </strong>{" "}
+              Displayed micronutrient values, coverage scores, and reference
+              targets (e.g. D-A-CH / EFSA) are dietary estimates derived from
+              food databases, product labels, supplement logs, or AI analysis.
+              They do not diagnose clinical nutrient deficiencies and do not
+              replace laboratory blood testing or professional medical advice.
             </p>
           </section>
 
@@ -220,9 +274,11 @@ export default function AppNutzungsbedingungenPage() {
               4. AI-Generated Content
             </h2>
             <p>
-              Training plans, nutrition plans, and nutritional analyses are
-              generated by AI. This content serves as guidance and may
-              contain inaccuracies. We accept no liability for AI-generated
+              Training plans, nutrition plans, coach replies (text and voice),
+              macro and micronutrient analyses, and optional cycle guidance are
+              partially generated by AI. This content serves solely as general
+              guidance and may contain inaccuracies. It does not replace medical
+              advice, and we accept no liability for AI-generated
               recommendations.
             </p>
           </section>
