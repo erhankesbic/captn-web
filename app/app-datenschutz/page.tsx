@@ -16,7 +16,7 @@ export default function AppDatenschutzPage() {
       {/* ══════════════ DEUTSCH ══════════════ */}
       <div>
         <h1>Datenschutzerklärung der Capt&apos;n-App</h1>
-        <p>Stand: 10. Dezember 2026 · <a href="#en">English version below</a></p>
+        <p>Stand: 15. Dezember 2026 · <a href="#en">English version below</a></p>
         <p>
           Diese Erklärung gilt für die App Capt&apos;n für iPhone und Apple Watch. Für die Website gilt die{" "}
           <a href="/datenschutz">Datenschutzerklärung der Website</a>.
@@ -57,7 +57,7 @@ export default function AppDatenschutzPage() {
             ausdrücklich aktivierst, verarbeiten wir freiwillige Angaben zu Blutungen, Zyklusphasen, Symptomen,
             Energie und Stimmung, Basaltemperatur oder Handgelenkstemperatur, optionalen Biomarkern (z. B. LH-Tests,
             Zervixschleim) sowie deinen Notizen. Ein Diskret-Modus schützt sensible Begriffe auf dem Bildschirm und bei
-            der Sprachausgabe. Eine Weitergabe an KI-Coaching (OpenAI) erfolgt ausschließlich mit deiner gesonderten
+            der Sprachausgabe. Eine Weitergabe an das KI-Coaching gemäß Abschnitt 4 erfolgt ausschließlich mit deiner gesonderten
             Einwilligung in den Zyklus-Einstellungen. Zyklusdaten werden niemals an Analyse- oder Werbe-SDKs (PostHog,
             RevenueCat) übermittelt und lassen sich jederzeit per 1-Tap exportieren oder vollständig löschen.
           </li>
@@ -142,14 +142,31 @@ export default function AppDatenschutzPage() {
             dein Konto und alle Daten aus Abschnitt 2, außer Fortschrittsfotos.
           </li>
           <li>
-            <strong>OpenAI, L.L.C.</strong> (USA) – KI für Trainings- und Ernährungspläne, Coach-Antworten, Briefing,
-            Wochen-Check-in, Fortschritts- und Nährstoffanalysen, Text- und Fotoerkennung von Mahlzeiten sowie – sofern
-            du eine Cloud-Stimme nutzt – die Sprachausgabe (Text-to-Speech) der generierten Coach-Antworten.
-            Übermittelt werden nur die für die jeweilige Aufgabe erforderlichen Daten (z. B. Profil- und
-            Gesundheitsdaten, Trainings-, Ernährungs- und Mikronährstoffverlauf, Werte aus Apple Health, dein Vorname,
-            deine Nachricht oder das Essensfoto). Zyklusdaten werden nur übermittelt, wenn du das Zyklus-KI-Coaching
-            ausdrücklich aktiviert hast. Es werden keine rohen Mikrofon-Sprachaufnahmen an OpenAI gesendet und keine
-            generierten Audiodateien dauerhaft gespeichert.
+            <strong>KI-Coaching ab Version 2.3.</strong> Für Coach-Antworten, Trainings- und Ernährungspläne,
+            Briefings, Wochenrückblicke, Fortschrittsanalysen und die Mahlzeitenerkennung können wir je nach
+            Aufgabe deinen Vornamen, Profil- und Gesundheitsdaten, Trainings- und Ernährungsverlauf,
+            Mikronährstoffe, freigegebene Apple-Health-Werte, Nachrichten und zugehörigen Chatverlauf,
+            diktierten Text oder ein Essensfoto übermitteln. Für Zyklusdaten ist zusätzlich deine ausdrückliche
+            Freigabe für Zyklus-KI-Coaching erforderlich.
+          </li>
+          <li>
+            <strong>OpenRouter, Inc. und Modellanbieter.</strong> Wenn du Muse Ember 1.1 erlaubst, senden wir
+            diese Daten zuerst über OpenRouter an den Anbieter, der das Modell von Meta ausführt
+            (derzeit Google über Vertex AI). Die Verarbeitung kann außerhalb der EU stattfinden.
+            Wir beschränken die Auswahl auf Endpunkte, die OpenRouter als „Zero Data Retention“ ausweist.
+            Wir speichern deine Entscheidung und deren Zeitpunkt in deinem Konto. Du kannst die Freigabe in den
+            Coach-Einstellungen oder über den Chat-Titel jederzeit für künftige Anfragen widerrufen.
+          </li>
+          <li>
+            <strong>OpenAI, L.L.C. (USA).</strong> Wenn du OpenRouter nicht freigibst, bearbeitet GPT-6 Luna
+            deine Coach-Anfragen. Bei technischen Problemen mit Ember senden wir die für dieselbe Anfrage
+            erforderlichen Daten auch an OpenAI, damit Luna übernehmen kann. Für eine Cloud-Stimme erhält
+            OpenAI den vorzulesenden Antworttext. Wir übermitteln keine Mikrofonaufnahmen an die KI-Dienste.
+          </li>
+          <li>
+            <strong>Frühere Versionen.</strong> Version 2.2 bietet einen getrennten Ember-Chat.
+            Wenn du ihn ausdrücklich freigibst, gehen nur der Text und der Verlauf dieses Chats
+            über OpenRouter an den Modellanbieter. Der persönliche Coach dieser Version nutzt OpenAI.
           </li>
           <li>
             <strong>RevenueCat, Inc.</strong> (USA) – Verwaltung der Abos. Übermittelt werden deine Nutzer-ID und
@@ -223,7 +240,7 @@ export default function AppDatenschutzPage() {
       {/* ══════════════ ENGLISH ══════════════ */}
       <div id="en">
         <h1>Privacy Policy – Capt&apos;n App</h1>
-        <p>Last updated: December 10, 2026</p>
+        <p>Last updated: December 15, 2026</p>
         <p>
           This policy applies to the Capt&apos;n app for iPhone and Apple Watch. The German version above is
           authoritative.
@@ -263,7 +280,7 @@ export default function AppDatenschutzPage() {
             <strong>Optional cycle tracking (Art. 9(2)(a) GDPR):</strong> only if you explicitly enable Cycle Tracking,
             we process voluntary entries on bleeding, cycle phases, symptoms, energy and mood, basal body or wrist
             temperature, optional biomarkers (e.g. LH tests, cervical mucus) and personal notes. Discreet Mode shields
-            sensitive terms on screen and during voice playback. Cycle data is sent to AI coaching (OpenAI) solely with
+            sensitive terms on screen and during voice playback. Cycle data is sent to AI coaching as described in section 4 solely with
             your separate opt-in in Cycle Settings, is never shared with analytics or advertising SDKs (PostHog,
             RevenueCat), and can be exported or permanently deleted in one tap at any time.
           </li>
@@ -339,13 +356,29 @@ export default function AppDatenschutzPage() {
             all data from section 2 except progress photos.
           </li>
           <li>
-            <strong>OpenAI, L.L.C.</strong> (USA) – AI for training and meal plans, coach replies, briefing, weekly
-            check-in, progress and nutrient analyses, recognising meals from text and photos and—when using a cloud
-            voice—synthesising generated coach replies to speech (text-to-speech). We send only what each task needs
-            (e.g. profile and health data, training, nutrition and micronutrient history, Apple Health values, your
-            first name, your message or the food photo). Cycle data is transmitted only if you have explicitly enabled
-            Cycle AI Coaching. No raw microphone recordings are sent to OpenAI and no generated audio files are stored
-            permanently.
+            <strong>AI coaching from version 2.3.</strong> For coaching replies, training and meal plans, briefings,
+            weekly check-ins, progress analysis and food recognition, we may send your first name, profile and
+            health data, training and nutrition history, micronutrients, shared Apple Health data, messages and
+            relevant chat history, dictated text or a meal photo, depending on the task. Cycle data also requires
+            your separate permission for Cycle AI Coaching.
+          </li>
+          <li>
+            <strong>OpenRouter, Inc. and model providers.</strong> If you allow Muse Ember 1.1, we first send
+            these data through OpenRouter to the provider running Meta’s model (currently Google via Vertex AI).
+            Processing may take place outside the EU. We restrict routing to endpoints listed by OpenRouter
+            as “Zero Data Retention”. We store your choice and when you made it in your account. You can withdraw
+            permission for future requests at any time in your coach settings or by tapping the chat title.
+          </li>
+          <li>
+            <strong>OpenAI, L.L.C. (USA).</strong> If you do not allow OpenRouter, GPT-6 Luna handles your coaching
+            requests. If Ember encounters a technical issue, we also send the data needed for that request to OpenAI
+            so Luna can take over. When you select a cloud voice, OpenAI receives the reply to read aloud.
+            We do not send microphone recordings to the AI services.
+          </li>
+          <li>
+            <strong>Earlier versions.</strong> Version 2.2 offers a separate Ember chat. If you explicitly allow it,
+            only the text and history of that chat go through OpenRouter to the model provider. The personal coach
+            in that version uses OpenAI.
           </li>
           <li>
             <strong>RevenueCat, Inc.</strong> (USA) – subscription management (user ID and Apple purchase information;
