@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 export const metadata = {
   title: "Datenschutz (App)",
   description:
-    "Datenschutzerklärung der Capt'n-App für iPhone und Apple Watch / Privacy Policy of the Capt'n app.",
+    "Datenschutzerklärung der Capt’n-App für iPhone, Apple Watch und die Android-Beta / Capt’n app privacy policy.",
   alternates: { canonical: "/app-datenschutz" },
 };
 
@@ -16,15 +16,19 @@ export default function AppDatenschutzPage() {
       {/* ══════════════ DEUTSCH ══════════════ */}
       <div>
         <h1>Datenschutzerklärung der Capt&apos;n-App</h1>
-        <p>Stand: 15. Dezember 2026 · <a href="#en">English version below</a></p>
+        <p>Stand 16. Dezember 2026 · <a href="#en">English version below</a></p>
         <p>
-          Diese Erklärung gilt für die App Capt&apos;n für iPhone und Apple Watch. Für die Website gilt die{" "}
+          Diese Erklärung gilt für Capt’n auf dem iPhone, der Apple Watch und in der Android-Beta.
+          Die Angaben zu einzelnen Funktionen gelten jeweils für die Plattformen, die sie unterstützen.
+          Für die Website gilt die{" "}
           <a href="/datenschutz">Datenschutzerklärung der Website</a>.
         </p>
 
         <h2>1. Verantwortlicher</h2>
         <p>
-          Erhan Kesbic
+          Für iPhone und Apple Watch ist Erhan Kesbic verantwortlich. Anbieterin und
+          Verantwortliche für die Android-Beta ist die PrAx Digital Solutions Erhan Kesbic
+          Felix Miehe GbR, vertreten durch Erhan Kesbic und Felix Miehe.
           <br />
           Seckbacher Landstraße 74
           <br />
@@ -35,6 +39,61 @@ export default function AppDatenschutzPage() {
 
         <h2>2. Welche Daten wir verarbeiten</h2>
         <ul>
+          <li>
+            <strong>Bestätigung der Nutzungsbedingungen.</strong> In deinem Konto speichern wir,
+            welche Fassung du wann akzeptiert hast. Das ist von deiner Einwilligung in die
+            Datenweitergabe für KI-Coaching getrennt.
+          </li>
+          <li>
+            <strong>Android-Beta ab 0.2.2.</strong> Die Beta nutzt dein Capt’n-Konto und synchronisiert
+            Profil, Trainings- und Ernährungsdaten mit unserem Server. Anmeldedaten für die Sitzung
+            und laufende Trainingsentwürfe liegen verschlüsselt auf dem Gerät. Der Schlüssel liegt
+            im Android Keystore. Für die Fotoanalyse wählst du ein Bild selbst aus.
+            In der Android-Beta sind Käufe und Cloud-Sprachausgabe deaktiviert.
+          </li>
+          <li>
+            <strong>Fotos und Barcodes ab Android-Beta 0.3.0.</strong> Für die Fotoanalyse kannst du ein
+            Bild auswählen oder mit deiner Kamera aufnehmen. Erst wenn du die Analyse bestätigst,
+            überträgt Capt’n das Bild zur Auswertung. Zum Scannen eines Produktcodes kannst du den
+            Scanner der Google Play-Dienste nutzen. Capt’n erhält den erkannten Code. Erst wenn du
+            „Barcode nachschlagen“ antippst, wird die Nummer zur Produktsuche übermittelt.
+            Mahlzeitenfavoriten liegen verschlüsselt auf dem Gerät. Du kannst einzelne Vorlagen
+            entfernen. Beim Abmelden werden die lokalen Favoriten gelöscht.
+          </li>
+          <li>
+            <strong>Health Connect ab Android-Beta 0.3.0.</strong> Wenn du die jeweiligen Leserechte erteilst,
+            zeigt Capt’n Schritte, aktive Kalorien, Schlafdauer, Ruhepuls und Herzfrequenzvariabilität auf
+            deinem Gerät an. Gewichtsmessungen der letzten 30 Tage kannst du nach einer Vorschau in dein
+            Capt’n-Konto übernehmen. Dann werden sie auf unserem Server gespeichert und können bei gesondert
+            freigegebenem KI-Coaching in Anfragen einfließen. Ohne gesonderte Freigabe bleiben die Aktivitäts- und
+            Erholungswerte auf deinem Gerät. Wenn du sie zusätzlich fürs KI-Coaching freigibst, übermittelt
+            Capt’n bei geöffneter App die erlaubten Tageswerte und Sieben-Tage-Durchschnitte an unser
+            Backend. Wir speichern die letzte Zusammenfassung in deinem Konto. Mit deiner KI-Einwilligung
+            können die Werte in Chats, Pläne, Briefings und Analysen bei den unten genannten KI-Anbietern
+            einfließen. Unter Profil → Health Connect kannst du die Freigabe widerrufen. Der Widerruf löscht
+            die Zusammenfassung, sobald er den Server erreicht. Bereits erstellte Pläne, Antworten und
+            bestätigte Gewichtsimporte bleiben erhalten.
+            Beim Export kannst du manuell erfasste Gewichte, Workouts, Wasser und Nährstoffsummen auswählen.
+            Erst nach Freigabe und Bestätigung schreibt Capt’n sie in Health Connect. Dort können andere von
+            dir berechtigte Apps darauf zugreifen. Du kannst Zugriffe im Profil und in den Android-Einstellungen
+            widerrufen. Bereits übertragene Kopien löschst du getrennt in deinem Konto und in Health Connect.
+            Wir verwenden diese Gesundheitsdaten für die von dir ausgewählten Fitnessfunktionen.
+          </li>
+          <li>
+            <strong>Sprache ab Android-Beta 0.3.0.</strong> Auf unterstützten Geräten nutzt Capt’n nach deiner
+            Freigabe die lokale Android-Spracherkennung und eine installierte Offline-Stimme. Capt’n speichert
+            keine Tonaufnahmen. Ein Diktat kannst du vor dem Senden prüfen. Im ausdrücklich gestarteten
+            Sprachmodus sendet Capt’n erkannte Sätze automatisch als Chattext an den Coach gemäß Abschnitt 4
+            und hört nach jeder Antwort wieder zu. Der Modus endet beim Stoppen oder Verlassen des Chats.
+          </li>
+          <li>
+            <strong>Wear OS ab Android-Beta 0.3.0.</strong> Wenn du deine gekoppelte Uhr im Profil auswählst,
+            überträgt Capt’n Training, Sätze, Pausen, Kalorien, Trinkmenge, Tagesziele und Trainingsserie
+            über die Google Play-Dienste zwischen Smartphone und Uhr. Auf der Uhr bestätigte Änderungen werden
+            über das Smartphone im Konto gespeichert. Kalorien und Serie können auf dem Zifferblatt sichtbar
+            sein. Die Freigabe endet beim Trennen im Profil oder beim Abmelden. Die Anzeige auf dem Zifferblatt
+            kann noch wenige Minuten sichtbar bleiben.
+          </li>
           <li>
             <strong>Konto:</strong> E-Mail-Adresse, Passwort (nur als Hash gespeichert), optional dein Name. Bei
             „Mit Apple anmelden“ erhalten wir von Apple eine Kennung und die E-Mail-Adresse, die du freigibst
@@ -67,7 +126,7 @@ export default function AppDatenschutzPage() {
             deinem Gerät.
           </li>
           <li>
-            <strong>Mikrofon, Spracherkennung und Sprachausgabe (Capt&apos;n Voice):</strong> Spracheingaben und das
+            <strong>Mikrofon und Capt&apos;n Voice auf iOS.</strong> Spracheingaben und das
             App-weite Diktieren werden direkt auf deinem Gerät über Apples On-Device-Spracherkennung verarbeitet
             (insbesondere zwingend lokal für sensible Gesundheits- und Zyklusnotizen). Es werden keine
             Roh-Audiodateien auf unsere Server hochgeladen oder gespeichert. Wenn du im Capt&apos;n Voice-Modus
@@ -100,23 +159,29 @@ export default function AppDatenschutzPage() {
         <h2>3. Zwecke und Rechtsgrundlagen</h2>
         <ul>
           <li>
-            <strong>App bereitstellen</strong> – Konto, Pläne, Tracking, Coach, Abo: Vertragserfüllung (Art. 6 Abs. 1
+            <strong>App bereitstellen</strong> – Konto, gespeicherte Pläne, Tracking und Abo: Vertragserfüllung (Art. 6 Abs. 1
             lit. b DSGVO).
           </li>
           <li>
+            <strong>KI-Coaching.</strong> Für die Übermittlung an die in Abschnitt 4 genannten KI-Dienste bitten
+            wir dich gesondert um deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und für Gesundheitsdaten
+            Art. 9 Abs. 2 lit. a DSGVO). Du kannst in den Coach-Einstellungen jederzeit für die Zukunft
+            widerrufen. Du kannst weiterhin Training und Ernährung manuell erfassen.
+          </li>
+          <li>
             <strong>Gesundheits- und Zyklusdaten</strong> – Angaben zu Körper, Beschwerden, Ernährung, Mikronährstoffen,
-            Schlaf, optionale Zyklus- und Symptomdaten sowie Werte aus Apple Health sind besondere Kategorien
+            Schlaf, optionale Zyklus- und Symptomdaten sowie Werte aus Apple Health und Health Connect sind besondere Kategorien
             personenbezogener Daten. Wir verarbeiten sie ausschließlich mit deiner ausdrücklichen Einwilligung
             (Art. 9 Abs. 2 lit. a DSGVO), die du bei der Registrierung, bei der Aktivierung des Zyklus-Trackings,
-            gesondert für das Zyklus-KI-Coaching sowie mit der Freigabe in Apple Health erteilst. Du kannst jede
+            gesondert für das Zyklus-KI-Coaching sowie mit der Freigabe in Apple Health oder Health Connect erteilst. Du kannst jede
             Einwilligung jederzeit widerrufen: Zyklus-KI-Coaching oder Zyklus-Tracking direkt in den
             Zyklus-Einstellungen deaktivieren bzw. alle Zyklusdaten dort löschen, den Zugriff auf Apple Health in den
             iOS-Einstellungen entziehen oder dein Konto löschen.
           </li>
           <li>
-            <strong>Mikrofon und Spracherkennung</strong> – Zugriff erfolgt nur nach deiner Freigabe in iOS und
-            ausschließlich, wenn du aktiv auf ein Mikrofon-Symbol oder „Mit Capt&apos;n sprechen“ tippst
-            (Art. 6 Abs. 1 lit. a DSGVO). Widerruf jederzeit in den iOS-Einstellungen.
+            <strong>Mikrofon und Spracherkennung.</strong> Der Zugriff erfolgt nur nach deiner Freigabe
+            und wenn du Diktat oder Sprachmodus startest (Art. 6 Abs. 1 lit. a DSGVO). Du kannst die
+            Freigabe jederzeit in den Einstellungen von iOS oder Android widerrufen.
           </li>
           <li>
             <strong>Benachrichtigungen</strong> – nur, wenn du sie in iOS erlaubst (Art. 6 Abs. 1 lit. a DSGVO).
@@ -142,7 +207,7 @@ export default function AppDatenschutzPage() {
             dein Konto und alle Daten aus Abschnitt 2, außer Fortschrittsfotos.
           </li>
           <li>
-            <strong>KI-Coaching ab Version 2.3.</strong> Für Coach-Antworten, Trainings- und Ernährungspläne,
+            <strong>KI-Coaching ab iOS-Version 2.4 und Android-Beta 0.2.2.</strong> Für Coach-Antworten, Trainings- und Ernährungspläne,
             Briefings, Wochenrückblicke, Fortschrittsanalysen und die Mahlzeitenerkennung können wir je nach
             Aufgabe deinen Vornamen, Profil- und Gesundheitsdaten, Trainings- und Ernährungsverlauf,
             Mikronährstoffe, freigegebene Apple-Health-Werte, Nachrichten und zugehörigen Chatverlauf,
@@ -150,23 +215,31 @@ export default function AppDatenschutzPage() {
             Freigabe für Zyklus-KI-Coaching erforderlich.
           </li>
           <li>
-            <strong>OpenRouter, Inc. und Modellanbieter.</strong> Wenn du Muse Ember 1.1 erlaubst, senden wir
-            diese Daten zuerst über OpenRouter an den Anbieter, der das Modell von Meta ausführt
-            (derzeit Google über Vertex AI). Die Verarbeitung kann außerhalb der EU stattfinden.
-            Wir beschränken die Auswahl auf Endpunkte, die OpenRouter als „Zero Data Retention“ ausweist.
-            Wir speichern deine Entscheidung und deren Zeitpunkt in deinem Konto. Du kannst die Freigabe in den
-            Coach-Einstellungen oder über den Chat-Titel jederzeit für künftige Anfragen widerrufen.
+            <strong>OpenRouter, Inc. und Modellanbieter.</strong> Mit deiner Einwilligung senden wir jede
+            neue Anfrage zuerst über OpenRouter an den Anbieter, der Metas Modell Muse Ember 1.1 ausführt
+            (z. B. Google über Vertex AI). Die Verarbeitung kann außerhalb der EU stattfinden. Wir beschränken
+            die Auswahl auf Endpunkte, die OpenRouter als „Zero Data Retention“ ausweist. Wir speichern
+            deine Entscheidung, den Zeitpunkt und die Version des Hinweises in deinem Konto.
           </li>
           <li>
-            <strong>OpenAI, L.L.C. (USA).</strong> Wenn du OpenRouter nicht freigibst, bearbeitet GPT-6 Luna
-            deine Coach-Anfragen. Bei technischen Problemen mit Ember senden wir die für dieselbe Anfrage
-            erforderlichen Daten auch an OpenAI, damit Luna übernehmen kann. Für eine Cloud-Stimme erhält
-            OpenAI den vorzulesenden Antworttext. Wir übermitteln keine Mikrofonaufnahmen an die KI-Dienste.
+            <strong>OpenAI, L.L.C. (USA).</strong> Nur bei einem technischen Fehler während der Verarbeitung
+            durch Muse übermitteln wir die für dieselbe Anfrage erforderlichen Daten an OpenAI, damit
+            GPT-6 Luna übernehmen kann. Eine inhaltliche Ablehnung löst keinen Wechsel aus. Die optionale
+            Cloud-Stimme ist ein eigener Dienst. Dafür erhält OpenAI den vorzulesenden Text. Wir übermitteln
+            keine Mikrofonaufnahmen an die KI-Dienste.
           </li>
           <li>
-            <strong>Frühere Versionen.</strong> Version 2.2 bietet einen getrennten Ember-Chat.
-            Wenn du ihn ausdrücklich freigibst, gehen nur der Text und der Verlauf dieses Chats
-            über OpenRouter an den Modellanbieter. Der persönliche Coach dieser Version nutzt OpenAI.
+            <strong>Bestehende Konten.</strong> Eine frühere Beschränkung auf OpenAI gibt keine Daten für
+            Muse frei. Ohne Einwilligung bleibt das KI-Coaching deaktiviert. Für Zyklusdaten ist zusätzlich
+            die separate Freigabe in den Zyklus-Einstellungen erforderlich.
+          </li>
+          <li>
+            <strong>Übergang von älteren Versionen.</strong> Bis zur Veröffentlichung von 2.4 gilt
+            für bisherige Konten ohne die neue Bestätigung die bisherige Verarbeitung. Bei 2.3
+            fragt Capt’n je nach Freigabe zuerst Muse oder ausschließlich OpenAI an. Bei 2.2
+            nutzt der persönliche Coach OpenAI. Der getrennte Muse-Chat übermittelt nach Freigabe
+            nur diesen Chat über OpenRouter. Nach der Umstellung kann für KI-Funktionen ein
+            App-Update erforderlich sein.
           </li>
           <li>
             <strong>RevenueCat, Inc.</strong> (USA) – Verwaltung der Abos. Übermittelt werden deine Nutzer-ID und
@@ -195,6 +268,7 @@ export default function AppDatenschutzPage() {
         </p>
 
         <h2>5. Speicherdauer und Löschung</h2>
+        <p>Auch ohne App kannst du die <a href="/konto-loeschen">Löschung deines Kontos und deiner Daten beantragen</a>.</p>
         <p>
           Wir speichern deine Daten, solange dein Konto besteht. Optionale Zyklusdaten kannst du jederzeit gesondert in
           den Zyklus-Einstellungen per 1-Tap exportieren oder vollständig löschen. Unter Profil › Account löschen
@@ -240,15 +314,18 @@ export default function AppDatenschutzPage() {
       {/* ══════════════ ENGLISH ══════════════ */}
       <div id="en">
         <h1>Privacy Policy – Capt&apos;n App</h1>
-        <p>Last updated: December 15, 2026</p>
+        <p>Last updated December 16, 2026</p>
         <p>
-          This policy applies to the Capt&apos;n app for iPhone and Apple Watch. The German version above is
+          This policy applies to Capt’n for iPhone, Apple Watch and the Android beta.
+          Feature-specific information applies only on platforms that offer the feature. The German version above is
           authoritative.
         </p>
 
         <h2>1. Controller</h2>
         <p>
-          Erhan Kesbic
+          Erhan Kesbic is the controller for iPhone and Apple Watch. The Android beta provider
+          and controller is PrAx Digital Solutions Erhan Kesbic Felix Miehe GbR, represented
+          by Erhan Kesbic and Felix Miehe.
           <br />
           Seckbacher Landstraße 74
           <br />
@@ -259,6 +336,57 @@ export default function AppDatenschutzPage() {
 
         <h2>2. Data we process</h2>
         <ul>
+          <li>
+            <strong>Terms of Use.</strong> We record the version you accepted and when you accepted
+            it in your account. This is separate from consent to share data for AI coaching.
+          </li>
+          <li>
+            <strong>Android beta from 0.2.2.</strong> The beta uses your Capt’n account and syncs
+            your profile, training and nutrition data with our server. Session credentials and workout
+            drafts are encrypted on your device using a key in Android Keystore. You select individual
+            images for food analysis. Purchases and cloud voice playback are disabled in the Android beta.
+          </li>
+          <li>
+            <strong>Photos and barcodes from Android beta 0.3.0.</strong> You can select an existing
+            picture or take a photo with your camera. Capt’n sends the picture for analysis only after
+            you confirm. You can scan product codes with the Google Play services scanner. Capt’n
+            receives the detected code and sends it for product lookup only when you tap the lookup button.
+            Favorite meal templates are encrypted on your device. You can remove individual templates.
+            Signing out deletes your local favorites.
+          </li>
+          <li>
+            <strong>Health Connect from Android beta 0.3.0.</strong> With the corresponding read permissions,
+            Capt’n displays steps, active calories, sleep duration, resting heart rate and heart rate variability
+            on your device. You can preview weight measurements from the last 30 days and confirm an import
+            to your Capt’n account. Imported weights are stored on our server and may be included in coaching
+            requests if you separately consent to AI coaching. Activity and recovery data stays on your device
+            unless you separately enable it for AI coaching. With your permission, Capt’n sends the selected
+            daily values and seven-day averages to our backend while the app is open. We store the latest
+            summary in your account. With your AI consent, the providers listed below may process these
+            values for chats, plans, briefings and analyses. You can withdraw access under Profile →
+            Health Connect. We delete the summary once the server receives your withdrawal. Existing plans,
+            responses and confirmed weight imports remain available.
+            With write permissions and your confirmation, you can export manually recorded weights, workouts,
+            water intake and nutrition totals to Health Connect. Other apps you authorize there can read them.
+            You may revoke permissions in your profile or Android settings. Previously copied data can be
+            deleted separately in your account and in Health Connect. We use this health data for the fitness
+            features you choose.
+          </li>
+          <li>
+            <strong>Voice from Android beta 0.3.0.</strong> On supported devices, Capt’n uses local Android
+            speech recognition with your permission and an installed offline voice. Capt’n does not store audio
+            recordings. You can review dictation before sending it. If you start conversation mode, recognized
+            sentences are sent automatically as chat text to the coach as described in section 4. Listening
+            resumes after each reply until you stop the mode or leave the chat.
+          </li>
+          <li>
+            <strong>Wear OS from Android beta 0.3.0.</strong> When you select a paired watch in your profile,
+            Capt’n uses Google Play services to exchange workout, set, rest, calorie, water, daily goal and
+            training streak information between the phone and watch. Changes confirmed on your watch are saved
+            to your account through your phone. Calories and streaks may appear on the watch face.
+            Disconnecting in your profile or signing out ends access. Watch face values may remain visible
+            for a few minutes.
+          </li>
           <li>
             <strong>Account:</strong> email address, password (stored only as a hash), optionally your name. With
             “Sign in with Apple” we receive an identifier and the email address you choose to share (optionally an
@@ -289,7 +417,7 @@ export default function AppDatenschutzPage() {
             analysis are uploaded and stored with the meal. Progress photos stay on your device only.
           </li>
           <li>
-            <strong>Microphone, speech recognition and voice output (Capt&apos;n Voice):</strong> voice input and
+            <strong>Microphone and Capt&apos;n Voice on iOS.</strong> Voice input and
             app-wide dictation run directly on your device via Apple on-device speech recognition (strictly on-device
             for sensitive health and cycle notes). No raw audio recordings are uploaded to or stored on our servers.
             When using Capt&apos;n Voice mode or reading coach replies aloud, the generated reply text (unless you
@@ -318,21 +446,27 @@ export default function AppDatenschutzPage() {
         <h2>3. Purposes and legal bases</h2>
         <ul>
           <li>
-            <strong>Providing the app</strong> – account, plans, tracking, coach, subscription: performance of contract
+            <strong>Providing the app</strong> – account, saved plans, tracking and subscriptions: performance of contract
             (Art. 6(1)(b) GDPR).
           </li>
           <li>
+            <strong>AI coaching.</strong> We ask for separate consent before sharing data with the AI services
+            listed in section 4 (Art. 6(1)(a) GDPR and, for health data, Art. 9(2)(a) GDPR). You may withdraw
+            consent for future requests at any time in your coach settings. You can continue logging workouts
+            and meals manually.
+          </li>
+          <li>
             <strong>Health and cycle data</strong> – body, complaints, nutrition, micronutrients, sleep, optional cycle
-            and symptom data and Apple Health values are special categories of personal data. We process them strictly
+            and symptom data and values from Apple Health and Health Connect are special categories of personal data. We process them strictly
             with your explicit consent (Art. 9(2)(a) GDPR), given at sign-up, when activating Cycle Tracking,
-            separately for Cycle AI Coaching and when granting Apple Health permissions. You may withdraw consent at
+            separately for Cycle AI Coaching and when granting Apple Health or Health Connect permissions. You may withdraw consent at
             any time by disabling or deleting Cycle data in Cycle Settings, revoking Apple Health access in iOS
             Settings, or deleting your account.
           </li>
           <li>
-            <strong>Microphone and speech recognition</strong> – accessed only after your iOS permission and solely
-            when you actively tap a microphone icon or “Talk to Capt&apos;n” (Art. 6(1)(a) GDPR). Revoke at any time in
-            iOS Settings.
+            <strong>Microphone and speech recognition.</strong> Access requires your permission and only
+            occurs when you start dictation or conversation mode (Art. 6(1)(a) GDPR). You may revoke permission
+            at any time in iOS or Android settings.
           </li>
           <li>
             <strong>Notifications</strong> – only if you allow them in iOS (Art. 6(1)(a) GDPR).
@@ -356,29 +490,37 @@ export default function AppDatenschutzPage() {
             all data from section 2 except progress photos.
           </li>
           <li>
-            <strong>AI coaching from version 2.3.</strong> For coaching replies, training and meal plans, briefings,
+            <strong>AI coaching from iOS version 2.4 and Android beta 0.2.2.</strong> For coaching replies, training and meal plans, briefings,
             weekly check-ins, progress analysis and food recognition, we may send your first name, profile and
             health data, training and nutrition history, micronutrients, shared Apple Health data, messages and
             relevant chat history, dictated text or a meal photo, depending on the task. Cycle data also requires
             your separate permission for Cycle AI Coaching.
           </li>
           <li>
-            <strong>OpenRouter, Inc. and model providers.</strong> If you allow Muse Ember 1.1, we first send
-            these data through OpenRouter to the provider running Meta’s model (currently Google via Vertex AI).
-            Processing may take place outside the EU. We restrict routing to endpoints listed by OpenRouter
-            as “Zero Data Retention”. We store your choice and when you made it in your account. You can withdraw
-            permission for future requests at any time in your coach settings or by tapping the chat title.
+            <strong>OpenRouter, Inc. and model providers.</strong> With your consent, we first send each
+            new request through OpenRouter to the provider running Meta’s Muse Ember 1.1 (for example Google
+            via Vertex AI). Processing may take place outside the EU. We restrict routing to endpoints listed
+            by OpenRouter as “Zero Data Retention”. We store your decision, its timestamp and the version
+            of the notice in your account.
           </li>
           <li>
-            <strong>OpenAI, L.L.C. (USA).</strong> If you do not allow OpenRouter, GPT-6 Luna handles your coaching
-            requests. If Ember encounters a technical issue, we also send the data needed for that request to OpenAI
-            so Luna can take over. When you select a cloud voice, OpenAI receives the reply to read aloud.
-            We do not send microphone recordings to the AI services.
+            <strong>OpenAI, L.L.C. (USA).</strong> Only if Muse encounters a technical issue do we send
+            the data needed for that request to OpenAI so GPT-6 Luna can take over. A content refusal never
+            triggers this switch. The optional cloud voice is a separate service. OpenAI receives the text
+            to read aloud. We do not send microphone recordings to the AI services.
           </li>
           <li>
-            <strong>Earlier versions.</strong> Version 2.2 offers a separate Ember chat. If you explicitly allow it,
-            only the text and history of that chat go through OpenRouter to the model provider. The personal coach
-            in that version uses OpenAI.
+            <strong>Existing accounts.</strong> A previous OpenAI-only setting does not grant permission to
+            share data with Muse. Without consent, AI coaching stays off. Cycle data also requires separate
+            permission in cycle settings.
+          </li>
+          <li>
+            <strong>Earlier versions.</strong> Until version 2.4 is released, existing accounts
+            that have yet to accept the updated terms retain their previous processing arrangements.
+            Version 2.3 contacts Muse first or uses OpenAI alone depending on your permission.
+            Version 2.2 uses OpenAI for personal coaching. Its separate Muse chat only sends that
+            conversation through OpenRouter after permission. You may need to update the app to
+            continue using AI features after the switch.
           </li>
           <li>
             <strong>RevenueCat, Inc.</strong> (USA) – subscription management (user ID and Apple purchase information;
@@ -403,6 +545,7 @@ export default function AppDatenschutzPage() {
         </p>
 
         <h2>5. Retention and deletion</h2>
+        <p>You can <a href="/konto-loeschen#en">request account and data deletion</a> without the app.</p>
         <p>
           We keep your data for as long as your account exists. Optional cycle data can be exported or permanently
           deleted separately in one tap inside Cycle Settings at any time. Under Profile › Delete account you can

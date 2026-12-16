@@ -19,16 +19,18 @@ export default function AppNutzungsbedingungenPage() {
               Nutzungsbedingungen der Captn App
             </h1>
             <p>
-              Zuletzt aktualisiert: 10. Dezember 2026
+              Stand 16. Dezember 2026
             </p>
           </div>
 
           <section>
             <h2>1. Geltungsbereich</h2>
             <p>
-              Diese Nutzungsbedingungen gelten für die Nutzung der Captn App,
-              bereitgestellt von Erhan Kesbic. Mit der Nutzung der App
-              akzeptierst du diese Bedingungen.
+              Diese Bedingungen gelten für Capt’n. Erhan Kesbic stellt die App für iPhone
+              und Apple Watch bereit. Anbieterin der Android-Beta ist die PrAx Digital
+              Solutions Erhan Kesbic Felix Miehe GbR, vertreten durch Erhan Kesbic und
+              Felix Miehe, Seckbacher Landstraße 74, 60389 Frankfurt am Main.
+              Die verfügbaren Funktionen unterscheiden sich je nach Plattform und Version.
             </p>
           </section>
 
@@ -85,7 +87,8 @@ export default function AppNutzungsbedingungenPage() {
                 Die App bietet kostenlose und kostenpflichtige Funktionen
               </li>
               <li>
-                Abonnements werden über den Apple App Store abgewickelt
+                Auf dem iPhone werden Abonnements über den Apple App Store abgewickelt.
+                In der Android-Beta kannst du keine Abos abschließen.
               </li>
               <li>
                 Die Verlängerung erfolgt automatisch, sofern nicht 24 Stunden
@@ -101,6 +104,18 @@ export default function AppNutzungsbedingungenPage() {
             <h2>
               4. KI-generierte Inhalte
             </h2>
+            <p>
+              <strong>Änderungen beim KI-Coaching ab iOS-Version 2.4 und Android-Beta 0.2.2.</strong>{" "}
+              Capt’n nutzt für dein KI-Coaching automatisch Muse. Nur bei technischen Fehlern
+              übernimmt OpenAI die jeweilige Anfrage. Bei der nächsten Anfrage beginnt Capt’n
+              wieder mit Muse. Die optionale Cloud-Stimme auf dem iPhone nutzt OpenAI zum Vorlesen.
+            </p>
+            <p>
+              Für die Weitergabe persönlicher Daten an KI-Dienste bitten wir dich um eine
+              gesonderte Einwilligung. Die Annahme der Nutzungsbedingungen erteilt diese
+              Einwilligung nicht. Du kannst sie jederzeit im Profil widerrufen.
+              Mehr dazu in der <a href="/app-datenschutz">Datenschutzerklärung</a>.
+            </p>
             <p>
               Trainings- und Ernährungspläne, Coach-Antworten (Text und
               Sprache), Nährwert- und Mikronährstoffanalysen sowie optionale
@@ -152,10 +167,10 @@ export default function AppNutzungsbedingungenPage() {
               8. Änderungen der Nutzungsbedingungen
             </h2>
             <p>
-              Wir behalten uns das Recht vor, diese Nutzungsbedingungen
-              jederzeit zu ändern. Wesentliche Änderungen werden in der App
-              oder per E-Mail mitgeteilt. Die fortgesetzte Nutzung der App
-              nach einer Änderung gilt als Zustimmung.
+              Wir informieren dich in der App oder per E-Mail über wesentliche Änderungen.
+              Um die neue App-Version weiter zu nutzen, musst du die angezeigten Änderungen
+              ausdrücklich akzeptieren. Du kannst dich stattdessen abmelden und jederzeit
+              die <a href="/konto-loeschen">Löschung deines Kontos beantragen</a>.
             </p>
           </section>
 
@@ -196,15 +211,18 @@ export default function AppNutzungsbedingungenPage() {
               Terms of Use – Captn App
             </h1>
             <p>
-              Last updated: December 10, 2026
+              Last updated December 16, 2026
             </p>
           </div>
 
           <section>
             <h2>1. Scope</h2>
             <p>
-              These Terms of Use apply to the use of the Captn App, provided
-              by Erhan Kesbic. By using the app, you accept these terms.
+              These terms apply to Capt’n. Erhan Kesbic provides the app for iPhone
+              and Apple Watch. The Android beta is provided by PrAx Digital Solutions
+              Erhan Kesbic Felix Miehe GbR, represented by Erhan Kesbic and Felix Miehe,
+              Seckbacher Landstraße 74, 60389 Frankfurt am Main, Germany.
+              Available features vary by platform and version.
             </p>
           </section>
 
@@ -257,7 +275,8 @@ export default function AppNutzungsbedingungenPage() {
                 The app offers both free and paid features
               </li>
               <li>
-                Subscriptions are processed through the Apple App Store
+                iPhone subscriptions are processed through the Apple App Store.
+                You cannot purchase subscriptions in the Android beta.
               </li>
               <li>
                 Subscriptions renew automatically unless cancelled at least
@@ -273,6 +292,17 @@ export default function AppNutzungsbedingungenPage() {
             <h2>
               4. AI-Generated Content
             </h2>
+            <p>
+              <strong>Changes to AI coaching from iOS version 2.4 and Android beta 0.2.2.</strong>{" "}
+              Capt’n automatically uses Muse for AI coaching. Only if a technical error occurs
+              will OpenAI handle that request. Each new request starts with Muse.
+              The optional cloud voice on iPhone uses OpenAI to read text aloud.
+            </p>
+            <p>
+              We ask for separate consent to share personal data with AI services.
+              Accepting these terms does not grant that consent. You can withdraw it
+              at any time in your profile. See our <a href="/app-datenschutz#en">Privacy Policy</a>.
+            </p>
             <p>
               Training plans, nutrition plans, coach replies (text and voice),
               macro and micronutrient analyses, and optional cycle guidance are
@@ -323,10 +353,10 @@ export default function AppNutzungsbedingungenPage() {
               8. Changes to these Terms
             </h2>
             <p>
-              We reserve the right to modify these Terms of Use at any time.
-              Material changes will be communicated within the app or via
-              email. Continued use of the app after a change constitutes
-              acceptance.
+              We will notify you of material changes in the app or by email. You must
+              explicitly accept the changes shown to continue using the new version.
+              You can sign out instead and <a href="/konto-loeschen#en">request account deletion</a>
+              {" "}at any time.
             </p>
           </section>
 

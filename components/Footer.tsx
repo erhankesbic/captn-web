@@ -45,6 +45,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/zyklus">
+                Zyklus-Studio
+              </Link>
+            </li>
+            <li>
               <Link className="text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]" href="/#watch">
                 Apple Watch &amp; Health
               </Link>

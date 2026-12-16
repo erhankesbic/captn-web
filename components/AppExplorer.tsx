@@ -1,10 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { SlidingTabs, SpecularSurface, type SlidingTabItem } from "./LiquidMotion";
-import { Kicker, PhoneFrame } from "./ui";
+import { Arrow, Kicker, PhoneFrame } from "./ui";
 
-type ScreenTabId = "heute" | "training" | "workout" | "ernaehrung" | "fortschritt" | "coach";
+type ScreenTabId =
+  | "heute"
+  | "training"
+  | "workout"
+  | "ernaehrung"
+  | "zyklus"
+  | "fortschritt"
+  | "coach";
 
 type ScreenTab = {
   id: ScreenTabId;
@@ -23,6 +31,7 @@ type ScreenTab = {
     alt: string;
   };
   highlights: { title: string; text: string }[];
+  cta?: { href: string; label: string };
   icon: ReactNode;
 };
 
@@ -31,9 +40,9 @@ const TABS: ScreenTab[] = [
     id: "heute",
     label: "Heute",
     kicker: "Tages-Briefing",
-    title: "Dein Tag, fertig durchdacht.",
+    title: "Morgens öffnen, sofort wissen, was ansteht.",
     description:
-      "Morgens öffnen, sofort wissen, was ansteht: heutige Einheit samt Zielmuskulatur, Wochen-Check-in und deine offenen Tagesziele – klar geordnet ohne Scroll-Labyrinth.",
+      "Heutige Trainingseinheit samt Zielmuskulatur, Wochen-Check-in und deine offenen Tagesziele – klar geordnet auf einen Blick, ohne Scroll-Labyrinth.",
     tone: "var(--accent-ink)",
     aura: "radial-gradient(62% 72% at 22% 18%, rgba(14, 155, 140, 0.28), transparent 72%), radial-gradient(54% 66% at 84% 22%, rgba(107, 99, 204, 0.21), transparent 72%), radial-gradient(46% 52% at 28% 78%, rgba(51, 122, 204, 0.14), transparent 70%)",
     src: "/screens/v5/heute.webp",
@@ -68,7 +77,7 @@ const TABS: ScreenTab[] = [
     id: "training",
     label: "Training",
     kicker: "KI-Trainingsplan",
-    title: "Ein Plan, der mit dir wächst.",
+    title: "Ein Trainingsplan, der sich deinem Alltag anpasst.",
     description:
       "Abgestimmt auf Level, Equipment, Zeitbudget und körperliche Beschwerden. Kommt ein voller Tag dazwischen, verschiebst oder passt du Einheiten direkt an – jede Änderung bleibt nachvollziehbar.",
     tone: "var(--accent-ink)",
@@ -104,20 +113,20 @@ const TABS: ScreenTab[] = [
     id: "workout",
     label: "Workout",
     kicker: "Live-Workout",
-    title: "Jeder Satz. Jede Pause.",
+    title: "Sätze abhaken, Pausen-Timer läuft automatisch.",
     description:
-      "Im Gym zählt Tempo ohne Ablenkung: Gewicht und Wiederholungen über die taktile Skala feinjustieren, mit einem Tipp abhaken – der Pausen-Chronograph startet sofort von selbst.",
+      "Im Gym zählt Tempo ohne Ablenkung: Gewicht und Wiederholungen über die präzise Skala einstellen und mit einem Tipp abhaken – dein Pausen-Timer startet direkt von selbst.",
     tone: "var(--nutrition-ink)",
     aura: "radial-gradient(64% 72% at 24% 18%, rgba(32, 166, 108, 0.27), transparent 72%), radial-gradient(54% 66% at 82% 24%, rgba(28, 146, 146, 0.20), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(23, 143, 93, 0.13), transparent 70%)",
     src: "/screens/v5/workout.webp",
     alt: "Capt'n Live-Workout mit Bankdrücken, Satz-Tabelle, RIR, Vernier-Gewichtsregler und Pausen-Timer",
     highlights: [
       {
-        title: "Vernier-Skala & Scheibenrechner",
-        text: "Präzise Gewichts- und Wiederholungsregler plus integrierter Langhantel-Scheibenrechner.",
+        title: "Präzisions-Skala & Scheibenrechner",
+        text: "Feine Gewichts- und Wiederholungsregler plus integrierter Langhantel-Scheibenrechner.",
       },
       {
-        title: "Pausen-Chronograph & Live Activity",
+        title: "Pausen-Timer & Live Activity",
         text: "Automatischer Countdown mit +15s-Schnellwahl – auch im Sperrbildschirm und in der Dynamic Island.",
       },
       {
@@ -136,16 +145,16 @@ const TABS: ScreenTab[] = [
     id: "ernaehrung",
     label: "Ernährung",
     kicker: "Ernährung & Hydration",
-    title: "Kalorien & Makros in Sekunden.",
+    title: "Kalorien und Makros in Sekunden erfasst.",
     description:
-      "Schreib einfach, was du gegessen hast, fotografier deinen Teller oder scann den Barcode. Dein Tagesbudget reagiert automatisch darauf, ob heute ein harter Trainingstag oder Ruhetag ist.",
+      "Schreib einfach, was du gegessen hast, fotografier deinen Teller oder scann den Barcode. Dein Tagesbudget reagiert automatisch darauf, ob heute ein Trainingstag oder Ruhetag ist.",
     tone: "var(--nutrition-ink)",
     aura: "radial-gradient(64% 72% at 22% 18%, rgba(46, 162, 102, 0.28), transparent 72%), radial-gradient(54% 66% at 84% 24%, rgba(36, 146, 114, 0.20), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(27, 130, 201, 0.12), transparent 70%)",
     src: "/screens/v5/ernaehrung.webp",
     alt: "Capt'n Ernährungs-Tab mit 240-Grad-Kalorien-Chronograph, Makros, Wasser-Tracker und Mahlzeiten-Leiste",
     highlights: [
       {
-        title: "Schwebende Liquid-Glass-Erfassung",
+        title: "Text, Foto oder Barcode mit einem Tipp",
         text: "Text-KI, Kamera-Fotoanalyse und Barcode-Scan immer griffbereit direkt über der Tab-Leiste.",
       },
       {
@@ -170,10 +179,51 @@ const TABS: ScreenTab[] = [
     ),
   },
   {
+    id: "zyklus",
+    label: "Zyklus",
+    kicker: "Zyklus-Studio",
+    title: "Zyklus, Training und Ernährung greifen endlich ineinander.",
+    description:
+      "Kein isolierter Periodenkalender: Capt'n kombiniert ehrliche Empirical-Bayes-Prognosen und Sensiplan-Tiefe direkt mit Trainings-Autoregulation, Luteal-Ernährung, Face-ID-Schutz und A4-PDF-Arztbericht.",
+    tone: "var(--cycle-rose)",
+    aura: "radial-gradient(64% 72% at 22% 18%, rgba(184, 74, 98, 0.25), transparent 72%), radial-gradient(54% 66% at 84% 24%, rgba(109, 82, 184, 0.21), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(8, 157, 133, 0.13), transparent 70%)",
+    src: "/screens/v5/zyklus.webp",
+    alt: "Capt'n Zyklus-Studio mit Zyklusring, Phasen-Legende, Blutungs-Log und Regenerationshinweis bei starker Blutung",
+    highlights: [
+      {
+        title: "Empirical Bayes & Sensiplan-Temperaturkurve",
+        text: "Realistische Zyklusfenster mit SkipTrack-Ausreißererkennung, Vollzyklus-Chart samt Hilfslinie, Störfaktoren, Bluetooth-Thermometer und lokalem LH-Scan.",
+      },
+      {
+        title: "Trainings-Autoregulation & Luteal-Puffer",
+        text: "Passt Belastung an reale Symptome statt starrer Phasen-Mythen an, ordnet Wassereinlagerungen ein und schützt nach IOC-2023-RED-S-Kriterien.",
+      },
+      {
+        title: "Face ID, Diskret-Modus & A4-PDF-Arztbericht",
+        text: "DSGVO-Art.-9-Schutz ohne Werbetracker, biometrische Sperre und ein druckfertiges 2-Seiten-PDF für die Gynäkologie.",
+      },
+    ],
+    cta: {
+      href: "/zyklus",
+      label: "Zyklus-Studio & Wechsel-Guide entdecken",
+    },
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.45" />
+        <path
+          d="M8 2.5a5.5 5.5 0 010 11V2.5z"
+          fill="currentColor"
+          fillOpacity="0.22"
+        />
+        <circle cx="8" cy="2.5" r="1.35" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
     id: "fortschritt",
     label: "Fortschritt",
     kicker: "Performance-Kompass & Zielkurs",
-    title: "Sieh, wann du dein Ziel erreichst.",
+    title: "Sieh genau, wann du dein Ziel erreichst.",
     description:
       "Statt loser Zahlenreihen bündelt der Performance-Kompass Training, Ernährung und Zielkurs. Aus deinem realen Tempo berechnet Capt'n, wann Wunschgewicht oder Kraftziel erreicht sind.",
     tone: "var(--progress-ink)",
@@ -216,9 +266,9 @@ const TABS: ScreenTab[] = [
     id: "coach",
     label: "Capt'n",
     kicker: "Capt'n KI-Coach",
-    title: "Ein Coach, der deine Daten kennt.",
+    title: "Ein KI-Coach, der deine Trainingsdaten kennt.",
     description:
-      "Stell Fragen zu Technik, Protein oder Regeneration – oder lass direkt deinen Plan anpassen. Der Capt'n liest dein Training, deine Makros und deine Erholung mit und handelt auf deinen Tipp.",
+      "Stell Fragen zu Technik, Protein oder Regeneration – oder lass direkt deinen Plan anpassen. Der Capt'n liest dein Training, deine Makros und deine Erholung mit und handelt erst auf deinen Tipp.",
     tone: "var(--coach-ink)",
     aura: "radial-gradient(64% 72% at 24% 18%, rgba(114, 96, 206, 0.27), transparent 72%), radial-gradient(54% 66% at 84% 24%, rgba(56, 118, 204, 0.21), transparent 72%), radial-gradient(44% 52% at 26% 78%, rgba(14, 155, 140, 0.13), transparent 70%)",
     src: "/screens/v5/coach.webp",
@@ -385,6 +435,19 @@ export default function AppExplorer() {
                   </div>
                 ))}
               </div>
+
+              {tab.cta && (
+                <div className="mt-6">
+                  <Link
+                    href={tab.cta.href}
+                    className="inline-flex items-center gap-2 text-[14.5px] font-semibold transition-opacity hover:opacity-80"
+                    style={{ color: tab.tone }}
+                  >
+                    <span>{tab.cta.label}</span>
+                    <Arrow size={15} />
+                  </Link>
+                </div>
+              )}
             </div>
 
             {/* Ruhige Schritt-Navigation */}
@@ -396,7 +459,7 @@ export default function AppExplorer() {
                     type="button"
                     tabIndex={-1}
                     onClick={() => selectTab(idx)}
-                    className="h-1.5 rounded-full transition-all duration-300"
+                    className="h-1.5 rounded-full transition-[width,background-color] duration-300"
                     style={{
                       width: idx === activeIndex ? 24 : 6,
                       background: idx === activeIndex ? tab.tone : "var(--hairline-strong)",

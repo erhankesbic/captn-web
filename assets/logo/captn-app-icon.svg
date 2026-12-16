@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="url(#bg)"/>  <defs><radialGradient id="bg" cx=".5" cy=".42" r=".72"><stop offset="0" stop-color="#123a35"/><stop offset=".55" stop-color="#0c1016"/><stop offset="1" stop-color="#05070b"/></radialGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4964"/>
+      <stop offset="1" stop-color="#1b2335"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151c2a"/>
+      <stop offset="1" stop-color="#0e131d"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232c3c"/>
+      <stop offset=".35" stop-color="#0b0f17"/>
+      <stop offset="1" stop-color="#04060a"/>
+    </linearGradient>
+    <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c4d0da"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cf8e1"/>
+      <stop offset="1" stop-color="#16c4a4"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-120%" width="220%" height="340%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(512 530) scale(1.2) translate(-512 -560)">
+    <!-- Gesicht im Schatten -->
+    <path d="M322 500 H702 V650 Q702 700 656 712 H368 Q322 700 322 650 Z" fill="#0a0e15"/>
+
+    <!-- Augen: entschlossen, aber freundlich -->
+    <g fill="url(#teal)" filter="url(#glow)">
+      <path d="M394 594 Q430 570 472 586 Q468 610 434 612 Q404 610 394 594 Z"/>
+      <path d="M630 594 Q594 570 552 586 Q556 610 590 612 Q620 610 630 594 Z"/>
+    </g>
+
+    <!-- Bart -->
+    <path d="M296 584 C286 772 392 878 512 886 C632 878 738 772 728 584
+             C692 644 614 676 512 676 C410 676 332 644 296 584 Z" fill="url(#beard)" stroke="#8ea0b0" stroke-opacity=".35" stroke-width="4"/>
+    <g fill="none" stroke="#9fb0bf" stroke-opacity=".3" stroke-width="6" stroke-linecap="round">
+      <path d="M392 740 Q410 800 452 836"/>
+      <path d="M632 740 Q614 800 572 836"/>
+      <path d="M512 772 V846"/>
+    </g>
+
+    <!-- Nase -->
+    <ellipse cx="512" cy="640" rx="34" ry="30" fill="#2c384b"/>
+
+    <!-- Schnurrbart mit weichem Schatten -->
+    <path d="M512 682 C478 652 424 650 384 676 C360 692 350 716 362 736
+             C384 712 444 716 512 706 C580 716 640 712 662 736
+             C674 716 664 692 640 676 C600 650 546 652 512 682 Z"
+          fill="#0a0e15" opacity=".28" transform="translate(0 12)"/>
+    <path d="M512 682 C478 652 424 650 384 676 C360 692 350 716 362 736
+             C384 712 444 716 512 706 C580 716 640 712 662 736
+             C674 716 664 692 640 676 C600 650 546 652 512 682 Z" fill="#ffffff"/>
+
+    <!-- Mützenkrone -->
+    <path d="M226 418 C206 296 346 226 512 226 C678 226 818 296 798 418
+             Q790 448 748 452 H276 Q234 448 226 418 Z" fill="url(#cap)"/>
+    <path d="M296 296 C356 262 438 248 512 248 C586 248 668 262 728 296"
+          fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Mützenband -->
+    <rect x="292" y="444" width="440" height="68" rx="16" fill="url(#band)"/>
+    <rect x="292" y="444" width="440" height="10" rx="5" fill="#28e8c4"/>
+
+    <!-- Anker-Abzeichen -->
+    <g transform="translate(512 482)" fill="none" stroke="url(#teal)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-17" r="7"/>
+      <path d="M0 -10 V22 M-13 -1 H13 M-21 9 Q-17 24 0 24 Q17 24 21 9"/>
+    </g>
+
+    <!-- Schirm -->
+    <path d="M270 508 Q512 480 754 508 Q760 550 712 564 Q512 590 312 564 Q264 550 270 508 Z" fill="url(#visor)"/>
+    <path d="M298 518 Q512 496 726 518" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>
+  </g></svg>

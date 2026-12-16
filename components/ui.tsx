@@ -149,27 +149,25 @@ export function PhoneFrame({
 
 /**
  * Aufgeklappter Natural-Titanium-iPhone-Duo-Rahmen (1440×1013 Landscape-Foldable).
- * Skaliert per CSS Container Query (cqw) stufenlos von 390px Mobile bis Desktop,
- * mit konzentrischem 3,4-%-Corner-Radius, Titan-Scharnierkappen und subtiler Mittelfalz-Lichtkante.
+ * Skaliert per CSS Container Query (cqw) stufenlos von Mobile bis Desktop –
+ * konzentrische Titanium-Ecken (3.29cqw), subtile Seitentasten und durchgehend klares Glas ohne Mittellinie.
  */
 export function DuoFrame({
   src,
   alt,
-  maxWidth = 920,
+  maxWidth = 780,
   priority = false,
-  showCrease = true,
   className = "",
 }: {
   src: string;
   alt: string;
   maxWidth?: number;
   priority?: boolean;
-  showCrease?: boolean;
   className?: string;
 }) {
   return (
     <div
-      className={`duo-shell ${className}`}
+      className={`duo-shell ${className}`.trim()}
       style={{ "--duo-w": `${maxWidth}px` } as CSSProperties}
     >
       <div className="duo-frame">
@@ -186,7 +184,6 @@ export function DuoFrame({
             priority={priority}
             sizes={`(max-width: 768px) 94vw, ${maxWidth}px`}
           />
-          {showCrease && <div className="duo-crease" aria-hidden="true" />}
         </div>
       </div>
     </div>

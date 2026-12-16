@@ -1,10 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Pricing from "@/components/Pricing";
 import AppExplorer from "@/components/AppExplorer";
-import DuoShowcase from "@/components/DuoShowcase";
 import WatchShowcase from "@/components/WatchShowcase";
 import NutritionInstrument from "@/components/NutritionInstrument";
 import LiquidGlassCanvas from "@/components/LiquidGlassCanvas";
@@ -14,6 +14,7 @@ import {
   Arrow,
   CaptainSculpture,
   ChevronDown,
+  DuoFrame,
   Kicker,
   PhoneFrame,
 } from "@/components/ui";
@@ -21,8 +22,8 @@ import { APP_STORE_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 const TRUST_PILLARS: { title: string; detail: string; icon: ReactNode }[] = [
   {
-    title: "iOS 26 Liquid Glass",
-    detail: "Nativ für iPhone & iPhone Duo entwickelt",
+    title: "Nativ für iOS 26",
+    detail: "Flüssiges Liquid-Glass-Design – schnell, klar und aufgeräumt",
     icon: (
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3.25" stroke="currentColor" strokeWidth="1.4" />
@@ -31,23 +32,23 @@ const TRUST_PILLARS: { title: string; detail: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "120 Hz ProMotion",
-    detail: "Flüssige Gesten & taktile Präzisions-Instrumente",
+    title: "Trainingsplan + Ernährung vereint",
+    detail: "Plan, Live-Workout und Kalorien greifen direkt ineinander",
     icon: (
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path
-          d="M2.5 10.75A5.75 5.75 0 1113.5 10.75M8 8l2.6-2.6"
+          d="M2.75 5.25L8 2.5l5.25 2.75L8 8 2.75 5.25zM2.75 8.5L8 11.25l5.25-2.75M2.75 11.25L8 14l5.25-2.75"
           stroke="currentColor"
-          strokeWidth="1.4"
+          strokeWidth="1.35"
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <circle cx="8" cy="8" r="1.15" fill="currentColor" />
       </svg>
     ),
   },
   {
-    title: "Apple Health & Watch",
-    detail: "Zwei-Wege-Sync, Live Activities & Widgets",
+    title: "Apple Watch & Health Sync",
+    detail: "Zwei-Wege-Sync, Live Activities & Homescreen-Widgets",
     icon: (
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <rect x="4.25" y="3.25" width="7.5" height="9.5" rx="2.4" stroke="currentColor" strokeWidth="1.4" />
@@ -62,8 +63,8 @@ const TRUST_PILLARS: { title: string; detail: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "DSGVO · Made in Germany",
-    detail: "Ohne Werbung, ohne ungefragtes Tracking",
+    title: "DSGVO · Entwickelt in Deutschland",
+    detail: "Keine Werbung, kein ungefragtes Tracking",
     icon: (
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path
@@ -84,6 +85,21 @@ const TRUST_PILLARS: { title: string; detail: string; icon: ReactNode }[] = [
   },
 ];
 
+const LIVE_WORKOUT_FACTS = [
+  {
+    title: "Vernier-Regler für Gewicht & Wdh.",
+    detail: "Fein einstellbar direkt am aktiven Satz – ohne Tastatur.",
+  },
+  {
+    title: "Automatischer Pausen-Chronograph",
+    detail: "Startet nach jedem Satz von selbst und läuft im Sperrbildschirm weiter.",
+  },
+  {
+    title: "Scheibenrechner & Übungstausch",
+    detail: "Hantel-Beladung auf einen Blick und schneller Ersatz bei belegtem Gerät.",
+  },
+];
+
 const WATCH_CAPABILITIES = [
   {
     title: "Apple Health Zwei-Wege-Sync",
@@ -91,10 +107,10 @@ const WATCH_CAPABILITIES = [
   },
   {
     title: "Live Activities & Dynamic Island",
-    text: "Laufender Pausen-Chronograph und aktueller Satz bleiben auf dem Sperrbildschirm und in der Dynamic Island sichtbar, ohne die App erneut zu öffnen.",
+    text: "Laufender Pausen-Timer und aktueller Satz bleiben auf dem Sperrbildschirm und in der Dynamic Island sichtbar, ohne die App erneut zu öffnen.",
   },
   {
-    title: "Liquid-Glass-Widgets",
+    title: "Homescreen- & Watch-Widgets",
     text: "Nächstes Workout, Tages-Dashboard und deine aktuelle Streak direkt auf dem Homescreen und als Apple-Watch-Komplikation.",
   },
 ];
@@ -106,11 +122,11 @@ const FAQ: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Auf welchen Geräten läuft Capt'n?",
-    a: "Auf dem iPhone ab iOS 26 – gestaltet im neuen Liquid-Glass-Design, inklusive nativem Split-View-Layout für das aufgeklappte iPhone Duo – sowie mit eigener App für die Apple Watch (ab watchOS 10), Homescreen-Widgets und Live Activities. Die App gibt es vollständig auf Deutsch und Englisch.",
+    a: "Auf dem iPhone ab iOS 26 im Liquid-Glass-Design – auch auf großen Split-View-Displays – sowie mit eigener App für die Apple Watch (ab watchOS 10), Homescreen-Widgets und Live Activities. Die App gibt es vollständig auf Deutsch und Englisch.",
   },
   {
     q: "Was kostet Capt'n und wie funktioniert die Testwoche?",
-    a: "Laden und alle Kernfunktionen sind dauerhaft kostenlos. Basic kostet 4,99 € im Monat oder 44,99 € im Jahr, Premium 7,99 € im Monat oder 69,99 € im Jahr. Beide Jahresabos beinhalten 7 Tage kostenloses Testen für Neukunden.",
+    a: "Free bleibt kostenlos. Ab 18. Dezember 2026 kostet ein neues Premium-Abo im deutschen App Store 9,99 € monatlich oder 79,99 € jährlich. Bis dahin gelten 7,99 € und 69,99 €. Laufende Abos behalten ihren Preis. Berechtigte können das reguläre Jahresabo 7 Tage testen. Ohne rechtzeitige Kündigung berechnet Apple danach den angezeigten Jahrespreis.",
   },
   {
     q: "Wie kündige ich ein Abo?",
@@ -181,7 +197,7 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        {/* ══════════════════ 1. HERO (Elevated Editorial Spatial Glass + Three.js WebGL) ══════════════════ */}
+        {/* ══════════════════ 1. HERO (Elevated Editorial Spatial Glass + Native WebGL) ══════════════════ */}
         <section className="hero-aura relative overflow-x-clip px-[var(--gutter)] pb-14 pt-28 md:px-8 md:pb-20 md:pt-32">
           {/* Echtzeit-WebGL Liquid-Glass-Kaustiken & physische Glas-Skulpturen (0% GPU off-screen) */}
           <LiquidGlassCanvas
@@ -192,8 +208,8 @@ export default function Home() {
           <div className="wrap relative z-10 grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
             {/* Linke Spalte: Ruhige Editorial-Typografie */}
             <div className="min-w-0 text-center lg:text-left">
-              <Kicker className="!gap-1.5 !px-2.5 !text-[10.5px] !tracking-[-0.015em] sm:!gap-[7px] sm:!px-[13px] sm:!text-[12px] sm:!tracking-[-0.005em]">
-                iOS 26 Liquid Glass · iPhone, iPhone Duo &amp; Apple Watch
+              <Kicker className="!text-[11.5px] sm:!text-[12px]">
+                KI-Personal-Trainer · iPhone &amp; Apple Watch
               </Kicker>
 
               <h1 className="display-tight mt-5 text-[clamp(2.85rem,7.8vw,4.75rem)] text-[var(--ink)]">
@@ -202,8 +218,8 @@ export default function Home() {
               </h1>
 
               <p className="lead mx-auto mt-6 max-w-xl lg:mx-0">
-                Capt&apos;n plant dein Training nach Maß, begleitet jeden Satz im Gym, erfasst deine
-                Ernährung in Sekunden und passt beides an, wenn dein Alltag sich ändert.
+                Maßgeschneiderte KI-Trainingspläne, Live-Workout-Tracking und Ernährung in Sekunden
+                – alles in einer App, die sich automatisch an deinen Alltag anpasst.
               </p>
 
               <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
@@ -227,7 +243,7 @@ export default function Home() {
                     className="h-1.5 w-1.5 rounded-full bg-[var(--nutrition-ink)]"
                     aria-hidden="true"
                   />
-                  7 Tage gratis im Jahresabo
+                  7 Tage gratis bei Berechtigung
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span
@@ -241,12 +257,12 @@ export default function Home() {
 
             {/* Rechte Spalte: 3 echte App-Screens im räumlichen Titanium-Arrangement + 2 Liquid-Glass-Linsen */}
             <HeroStage className="relative mx-auto flex w-full max-w-[552px] items-center justify-center px-3 pb-6 pt-2 sm:px-6 lg:px-2 lg:pb-10 lg:pt-12">
-              {/* Weiches Mineral-Licht unter den Geräten */}
+              {/* Weiches Mineral-Licht unter den Geräten (reiner Radial-Gradient ohne CSS-Blur) */}
               <div
-                className="pointer-events-none absolute inset-x-8 inset-y-12 rounded-full blur-3xl"
+                className="pointer-events-none absolute inset-x-0 inset-y-4 rounded-full"
                 style={{
                   background:
-                    "radial-gradient(closest-side, rgba(8, 157, 133, 0.18), rgba(78, 95, 209, 0.1) 60%, transparent 100%)",
+                    "radial-gradient(closest-side, rgba(8, 157, 133, 0.14) 0%, rgba(78, 95, 209, 0.08) 46%, rgba(8, 157, 133, 0.02) 74%, transparent 100%)",
                 }}
                 aria-hidden="true"
               />
@@ -382,28 +398,15 @@ export default function Home() {
             <ScrollReveal>
               <SectionHead
                 kicker="App-Überblick"
-                title={<span id="ueberblick-heading">Sechs Bereiche. Ein klares System.</span>}
-                lead="Klick dich durch die originalen Ansichten der App – von deinem Morgen-Briefing bis zum KI-Coach."
+                title={<span id="ueberblick-heading">Training, Ernährung und Coach in einer App.</span>}
+                lead="Schau dir die echten Ansichten aus Capt'n an – vom Tagesbriefing über jeden Satz im Gym bis zum KI-Coach."
               />
               <AppExplorer />
             </ScrollReveal>
           </div>
         </section>
 
-        {/* ══════════════════ 3. IPHONE DUO SHOWCASE (DARK SMOKED-GLASS STAGE #1) ══════════════════ */}
-        <section
-          id="duo"
-          className="section border-t border-[var(--hairline)]"
-          aria-labelledby="duo-heading"
-        >
-          <div className="wrap">
-            <ScrollReveal>
-              <DuoShowcase />
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* ══════════════════ 4. ASYMMETRIC BENTO ARCHITECTURE (Light Alabaster Subtle) ══════════════════ */}
+        {/* ══════════════════ 3. ASYMMETRIC BENTO ARCHITECTURE (Light Alabaster Subtle) ══════════════════ */}
         <section
           id="system"
           className="section border-t border-[var(--hairline)] bg-[var(--canvas-subtle)]"
@@ -412,10 +415,10 @@ export default function Home() {
           <div className="wrap">
             <ScrollReveal>
               <SectionHead
-                kicker="Präzision im Detail"
+                kicker="Funktionen im Detail"
                 title={
                   <span id="system-heading">
-                    Durchdacht bis ins kleinste Instrument.
+                    Werkzeuge, die dir im Gym und Alltag Zeit sparen.
                   </span>
                 }
                 lead="Keine überladenen Menüs, keine widersprüchlichen Tracker – jedes Werkzeug ist auf schnelles Erfassen in Sekunden ausgelegt."
@@ -423,6 +426,67 @@ export default function Home() {
             </ScrollReveal>
 
             <div className="mt-14 grid gap-5 lg:grid-cols-12">
+              {/* Bento 0 (12 Spalten, Smoked-Glass Dark Stage): Live-Workout auf aufgeklapptem iPhone Duo */}
+              <ScrollReveal className="min-w-0 lg:col-span-12" delayMs={0}>
+                <article className="min-w-0">
+                  <div className="dark-stage !rounded-[var(--radius-card)] overflow-hidden px-6 py-10 sm:px-10 sm:py-12 md:px-14 md:py-14">
+                    <div className="mx-auto max-w-2xl text-center">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#28E8C4] ring-1 ring-white/15">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-[#28E8C4]"
+                          aria-hidden="true"
+                        />
+                        Live-Workout
+                      </span>
+                      <h3 className="display mt-4 text-[clamp(1.75rem,3.4vw,2.55rem)] text-white">
+                        Alle Übungen und der aktive Satz gleichzeitig im Blick.
+                      </h3>
+                      <p className="mt-3.5 text-[15.5px] leading-relaxed text-white/72 sm:text-[16.5px]">
+                        Gewicht, Wiederholungen, Pausen-Timer und Übungsliste greifen direkt
+                        ineinander – ohne Hin-und-her-Tippen zwischen zwei Sätzen.
+                      </p>
+                    </div>
+
+                    <div className="relative mt-9 flex justify-center sm:mt-11">
+                      <div
+                        className="pointer-events-none absolute -inset-x-6 -inset-y-4"
+                        style={{
+                          background:
+                            "radial-gradient(62% 58% at 50% 52%, rgba(40, 232, 196, 0.16) 0%, rgba(51, 122, 204, 0.08) 46%, transparent 76%)",
+                        }}
+                        aria-hidden="true"
+                      />
+                      <DuoFrame
+                        src="/duo/cockpit.webp"
+                        alt="Capt'n Live-Workout mit Übungsliste links sowie aktivem Bankdrücken-Satz, Gewichts- und Wiederholungsreglern und Pausen-Timer rechts"
+                        maxWidth={780}
+                        className="relative z-10"
+                      />
+                    </div>
+
+                    <div className="mx-auto mt-9 grid max-w-[780px] gap-3 sm:mt-10 md:grid-cols-3">
+                      {LIVE_WORKOUT_FACTS.map((item) => (
+                        <div
+                          key={item.title}
+                          className="rounded-2xl bg-white/[0.045] px-4 py-3.5 ring-1 ring-white/[0.08]"
+                        >
+                          <p className="flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.01em] text-white">
+                            <span
+                              className="h-1.5 w-1.5 flex-none rounded-full bg-[#28E8C4]"
+                              aria-hidden="true"
+                            />
+                            <span>{item.title}</span>
+                          </p>
+                          <p className="mt-1.5 pl-3.5 text-[12.5px] leading-snug text-white/68">
+                            {item.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+
               {/* Bento 1 (7 Spalten): Muskel-Erholung & Anatomiekarte */}
               <ScrollReveal className="flex min-w-0 lg:col-span-7" delayMs={0}>
                 <article className="flex min-w-0 flex-1">
@@ -430,7 +494,7 @@ export default function Home() {
                     <div className="min-w-0">
                       <Kicker tone="var(--nutrition-ink)">Muskel-Erholung</Kicker>
                       <h3 className="display mt-4 text-[clamp(1.6rem,2.8vw,2.15rem)] text-[var(--ink)]">
-                        Trainiere, wenn dein Körper bereit ist.
+                        Sieh, welche Muskeln heute bereit sind.
                       </h3>
                       <p className="mt-3.5 text-[15px] leading-relaxed text-[var(--ink-2)]">
                         Die Anatomiekarte berechnet aus absolvierten Sätzen, Intensität (RIR) und
@@ -471,9 +535,9 @@ export default function Home() {
                 <article className="flex min-w-0 flex-1">
                   <SpecularSurface className="card flex min-w-0 flex-1 flex-col justify-between overflow-hidden p-7 sm:p-9">
                     <div className="min-w-0">
-                      <Kicker tone="var(--coach-ink)">Körper &amp; Motivation</Kicker>
+                      <Kicker tone="var(--coach-ink)">Körper &amp; Verlauf</Kicker>
                       <h3 className="display mt-4 text-[clamp(1.5rem,2.4vw,1.95rem)] text-[var(--ink)]">
-                        Klarer Verlauf statt Bauchgefühl.
+                        Gewicht, Körperfett und Trend klar im Blick.
                       </h3>
                       <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-2)]">
                         Gewichts-Skala, 14-Tage-Trend, Körperfett, BMI sowie Level, XP und Streaks –
@@ -508,11 +572,11 @@ export default function Home() {
                       </div>
 
                       <h3 className="display mt-5 text-[clamp(1.5rem,2.4vw,1.95rem)] text-[var(--ink)]">
-                        Empfehlungen, die du kontrollierst.
+                        KI-Vorschläge per Tipp übernehmen – oder rückgängig machen.
                       </h3>
                       <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-2)]">
                         Der Capt&apos;n kennt deinen Verlauf, schlägt aber nie blind vor – jede
-                        Änderung übernimmst du bewusst mit einem Tipp.
+                        Planänderung bestätigst du selbst mit einem Tipp.
                       </p>
                     </div>
 
@@ -549,7 +613,97 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ══════════════════ 5. APPLE WATCH & HEALTH (DARK SMOKED-GLASS STAGE #2) ══════════════════ */}
+        {/* ══════════════════ 3B. GANZHEITLICHES ZYKLUS-STUDIO TEASER (Light Alabaster) ══════════════════ */}
+        <section
+          id="zyklus"
+          className="section border-t border-[var(--hairline)]"
+          aria-labelledby="zyklus-teaser-heading"
+        >
+          <div className="wrap">
+            <ScrollReveal>
+              <SpecularSurface
+                className="card-tinted relative overflow-hidden p-7 sm:p-10 lg:p-12"
+                style={{ "--tone": "var(--cycle-rose)" } as CSSProperties}
+              >
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(54% 68% at 92% 14%, rgba(184, 74, 98, 0.14), transparent 72%), radial-gradient(46% 58% at 78% 86%, rgba(109, 82, 184, 0.12), transparent 72%)",
+                  }}
+                  aria-hidden="true"
+                />
+
+                <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+                  <div className="min-w-0">
+                    <Kicker tone="var(--cycle-rose)">Ganzheitliches Zyklus-Studio</Kicker>
+                    <h2
+                      id="zyklus-teaser-heading"
+                      className="display mt-4 text-[clamp(1.85rem,3.6vw,2.75rem)] text-[var(--ink)]"
+                    >
+                      Zyklus, Krafttraining &amp; Ernährung – endlich in einer App.
+                    </h2>
+                    <p className="lead mt-4 max-w-xl">
+                      Wechsle in 10 Sekunden von Flo, Clue, Ovy, myNFP oder Apple Health. Capt&apos;n
+                      verbindet ehrliche Empirical-Bayes-Prognosen und Sensiplan-Kurve direkt mit
+                      Trainings-Autoregulation, Luteal-Puffer, Face ID und A4-PDF-Arztbericht –
+                      werbefrei nach DSGVO Art. 9.
+                    </p>
+
+                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                      {[
+                        {
+                          title: "Empirical Bayes & Sensiplan",
+                          text: "Vollzyklus-Temperaturkurve, BLE-Thermometer & lokaler LH-Scan.",
+                        },
+                        {
+                          title: "Training & RED-S-Schutz",
+                          text: "Symptom-Autoregulation, Luteal-Puffer & IOC-2023-Leitlinien.",
+                        },
+                        {
+                          title: "A4-PDF & Schwangerschaft",
+                          text: "Gynäkologie-Bericht & 40-Wochen-Begleiter (SSW 1–42).",
+                        },
+                        {
+                          title: "Face ID & Diskret-Modus",
+                          text: "0 Werbetracker für Zyklusdaten, 1-Tap-Export & -Löschung.",
+                        },
+                      ].map((item) => (
+                        <div key={item.title} className="well px-4 py-3">
+                          <p className="text-[13.5px] font-semibold text-[var(--ink)]">
+                            {item.title}
+                          </p>
+                          <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--ink-2)]">
+                            {item.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                      <Link href="/zyklus" className="btn btn-primary">
+                        Zyklus-Studio &amp; Wechsel-Guide <Arrow />
+                      </Link>
+                      <Link href="/zyklus#vergleich" className="btn btn-glass">
+                        Vergleich mit Flo, Clue &amp; Ovy
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center">
+                    <PhoneFrame
+                      src="/screens/v5/zyklus.webp"
+                      alt="Capt'n Zyklus-Studio mit 4-Phasen-Zyklusring, Phasen-Legende und Blutungs-Log"
+                      width={254}
+                    />
+                  </div>
+                </div>
+              </SpecularSurface>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* ══════════════════ 4. APPLE WATCH & HEALTH (DARK SMOKED-GLASS STAGE) ══════════════════ */}
         <section
           id="watch"
           className="section border-t border-[var(--hairline)]"
@@ -567,12 +721,11 @@ export default function Home() {
                     id="watch-heading"
                     className="display mt-5 text-[clamp(2rem,4.4vw,3.15rem)] text-white"
                   >
-                    Auch am Handgelenk präzise.
+                    Das ganze Workout direkt auf der Apple Watch.
                   </h2>
                   <p className="mt-4 text-[clamp(1rem,1.25vw,1.125rem)] leading-relaxed text-white/72">
-                    Sätze per Digital Crown einstellen, Pausen-Chronograph verfolgen und RIR mit
-                    einem Tipp bewerten – im abgestimmten watchOS-26-Design, während das iPhone in
-                    der Tasche bleibt.
+                    Sätze per Digital Crown einstellen, Pausen-Timer verfolgen und RIR mit einem
+                    Tipp bewerten – während das iPhone einfach in der Tasche bleibt.
                   </p>
                 </div>
 
@@ -592,7 +745,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ══════════════════ 6. PREISE (Light Alabaster Subtle) ══════════════════ */}
+        {/* ══════════════════ 5. PREISE (Light Alabaster Subtle) ══════════════════ */}
         <section
           id="preise"
           className="section border-t border-[var(--hairline)] bg-[var(--canvas-subtle)]"
@@ -602,15 +755,15 @@ export default function Home() {
             <ScrollReveal>
               <SectionHead
                 kicker="Preise"
-                title={<span id="preise-heading">Kostenlos starten. Fair skalieren.</span>}
-                lead="Alle Kernfunktionen sind dauerhaft frei. Basic und Premium erweitern KI-Kontingente, Foto-Analysen und Planlaufzeit."
+                title={<span id="preise-heading">Kostenlos starten. Mehr KI, wenn du willst.</span>}
+                lead="Dein Tagebuch bleibt gratis. Hier siehst du die Premium-Preise für neue Abos in Deutschland ab 18. Dezember 2026 und die Free-Funktionen ab der App-Version 2.5."
               />
               <Pricing />
             </ScrollReveal>
           </div>
         </section>
 
-        {/* ══════════════════ 7. FAQ (Light Alabaster) ══════════════════ */}
+        {/* ══════════════════ 6. FAQ (Light Alabaster) ══════════════════ */}
         <section
           id="faq"
           className="section border-t border-[var(--hairline)]"
@@ -643,18 +796,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ══════════════════ 8. ABSCHLUSS-CTA (DARK SMOKED-GLASS FINALE STAGE #3) ══════════════════ */}
+        {/* ══════════════════ 7. ABSCHLUSS-CTA (DARK SMOKED-GLASS FINALE STAGE) ══════════════════ */}
         <section className="section border-t border-[var(--hairline)]">
           <div className="wrap">
             <ScrollReveal>
               <div className="dark-stage-cta relative overflow-hidden px-6 py-16 text-center sm:px-12 sm:py-24">
-                {/* Ebene 0: Live Three.js WebGL Aurora-Kaustiken & physischer Liquid-Glass-Halo */}
+                {/* Ebene 0: Live WebGL Aurora-Kaustiken & physischer Liquid-Glass-Halo */}
                 <LiquidGlassCanvas
                   variant="finale"
                   className="pointer-events-none absolute inset-0 h-full w-full"
                 />
 
-                {/* Ebene 1: Skulpturale Apple-Keynote-Glasbänder im Screen-Blend + sanfte Vignette */}
+                {/* Ebene 1: Skulpturale Apple-Keynote-Glasbänder + sanfte Vignette (ohne mix-blend Compositor-Readback) */}
                 <div
                   className="pointer-events-none absolute inset-0 overflow-hidden"
                   aria-hidden="true"
@@ -664,7 +817,7 @@ export default function Home() {
                     alt=""
                     fill
                     sizes="(max-width: 1200px) 100vw, 1160px"
-                    className="object-cover object-center opacity-[0.42] mix-blend-screen"
+                    className="object-cover object-center opacity-[0.46]"
                   />
                   <div
                     className="absolute inset-0"
@@ -679,10 +832,10 @@ export default function Home() {
                 <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center">
                   <div className="relative mb-8">
                     <div
-                      className="pointer-events-none absolute -inset-6 rounded-full blur-2xl"
+                      className="pointer-events-none absolute -inset-10 rounded-full"
                       style={{
                         background:
-                          "radial-gradient(circle, rgba(40, 232, 196, 0.34) 0%, rgba(51, 122, 204, 0.2) 50%, transparent 74%)",
+                          "radial-gradient(circle, rgba(40, 232, 196, 0.3) 0%, rgba(51, 122, 204, 0.16) 44%, rgba(51, 122, 204, 0.03) 68%, transparent 100%)",
                       }}
                       aria-hidden="true"
                     />
@@ -693,21 +846,21 @@ export default function Home() {
                         width={640}
                         height={560}
                         sizes="128px"
-                        className="h-full w-full object-contain drop-shadow-[0_18px_32px_rgba(40,232,196,0.34)]"
+                        className="h-full w-full object-contain"
                       />
                     </div>
                   </div>
 
                   <h2 className="display-tight text-[clamp(2.2rem,5.2vw,3.55rem)] text-white">
-                    Bereit für deinen Kurs?
+                    Trainier mit Plan.
                     <span className="mt-1 block text-[#28E8C4]">
-                      Dein Capt&apos;n wartet an Bord.
+                      Starte heute kostenlos.
                     </span>
                   </h2>
 
                   <p className="mt-4 max-w-md text-[clamp(1.02rem,1.3vw,1.15rem)] leading-relaxed text-white/74">
-                    In wenigen Minuten eingerichtet – kostenlos testen und direkt mit deiner ersten
-                    Einheit starten.
+                    In wenigen Minuten eingerichtet – lade Capt&apos;n kostenlos und starte direkt
+                    mit deiner ersten Einheit.
                   </p>
 
                   <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
@@ -715,7 +868,7 @@ export default function Home() {
                   </div>
 
                   <p className="mt-7 text-[13px] text-white/60">
-                    Für iPhone ab iOS 26 · iPhone Duo · Apple Watch ·{" "}
+                    Für iPhone ab iOS 26 · mit Apple-Watch-App ·{" "}
                     <a
                       className="text-white/80 underline decoration-white/35 underline-offset-2 transition-colors hover:text-[#28E8C4]"
                       href={APP_STORE_URL}

@@ -22,8 +22,57 @@ export type SlidingTabItem<T extends string = string> = {
 export type SlidingTabsVariant = "glass" | "dark-glass" | "well";
 
 /**
+ * Shared passive scroll & resize tracker for all motion primitives.
+ * - Pauses pointer parallax & specular sheen updates while the user scrolls (0ms scroll overhead)
+ * - Bumps `layoutEpoch` on scroll/resize so cached DOMRects refresh lazily on next pointer interaction
+ */
+let sharedRefs = 0;
+let sharedScrolling = false;
+let sharedLayoutEpoch = 0;
+let sharedScrollTimer: number | null = null;
+
+function onSharedScroll(): void {
+  sharedScrolling = true;
+  sharedLayoutEpoch += 1;
+  if (sharedScrollTimer !== null) {
+    window.clearTimeout(sharedScrollTimer);
+  }
+  sharedScrollTimer = window.setTimeout(() => {
+    sharedScrollTimer = null;
+    sharedScrolling = false;
+    sharedLayoutEpoch += 1;
+  }, 140);
+}
+
+function onSharedResize(): void {
+  sharedLayoutEpoch += 1;
+}
+
+function retainSharedScrollMonitor(): () => void {
+  sharedRefs += 1;
+  if (sharedRefs === 1 && typeof window !== "undefined") {
+    window.addEventListener("scroll", onSharedScroll, { passive: true });
+    window.addEventListener("resize", onSharedResize, { passive: true });
+  }
+  return () => {
+    sharedRefs = Math.max(0, sharedRefs - 1);
+    if (sharedRefs === 0 && typeof window !== "undefined") {
+      window.removeEventListener("scroll", onSharedScroll);
+      window.removeEventListener("resize", onSharedResize);
+      if (sharedScrollTimer !== null) {
+        window.clearTimeout(sharedScrollTimer);
+        sharedScrollTimer = null;
+      }
+      sharedScrolling = false;
+    }
+  };
+}
+
+/**
  * Tactile cursor-tracking specular sheen surface.
- * Updates `--mx` and `--my` directly on the DOM node (0 React re-renders, mouse pointers only).
+ * - Caches `DOMRect` on `pointerenter` (re-reads lazily only after scroll/resize, never per pixel)
+ * - Throttles `--mx` / `--my` CSS var updates via `requestAnimationFrame`
+ * - Completely pauses while scrolling, on touch pointers, or with reduced motion
  */
 export function SpecularSurface({
   children,
@@ -35,20 +84,70 @@ export function SpecularSurface({
   style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rectEpochRef = useRef<number>(-1);
+  const rafRef = useRef<number | null>(null);
+  const pendingCoordsRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const reducedMotionRef = useRef<boolean>(false);
 
-  const handlePointerMove = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
+  useEffect(() => {
+    reducedMotionRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const release = retainSharedScrollMonitor();
+    return () => {
+      release();
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, []);
+
+  const handlePointerEnter = useCallback((event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || reducedMotionRef.current || sharedScrolling) return;
     const el = ref.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${(event.clientX - rect.left).toFixed(1)}px`);
-    el.style.setProperty("--my", `${(event.clientY - rect.top).toFixed(1)}px`);
+    rectRef.current = el.getBoundingClientRect();
+    rectEpochRef.current = sharedLayoutEpoch;
+  }, []);
+
+  const handlePointerMove = useCallback((event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || reducedMotionRef.current || sharedScrolling) return;
+    const el = ref.current;
+    if (!el) return;
+
+    if (!rectRef.current || rectEpochRef.current !== sharedLayoutEpoch) {
+      rectRef.current = el.getBoundingClientRect();
+      rectEpochRef.current = sharedLayoutEpoch;
+    }
+
+    const rect = rectRef.current;
+    pendingCoordsRef.current.x = event.clientX - rect.left;
+    pendingCoordsRef.current.y = event.clientY - rect.top;
+
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        const node = ref.current;
+        if (!node || sharedScrolling) return;
+        node.style.setProperty("--mx", `${pendingCoordsRef.current.x.toFixed(1)}px`);
+        node.style.setProperty("--my", `${pendingCoordsRef.current.y.toFixed(1)}px`);
+      });
+    }
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
   }, []);
 
   return (
     <div
       ref={ref}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={className ? `specular-surface ${className}` : "specular-surface"}
       style={style}
     >
@@ -58,9 +157,9 @@ export function SpecularSurface({
 }
 
 /**
- * Apple-curve scroll reveal choreographer.
- * Adds `.reveal-visible` directly via ref on IntersectionObserver entry (0 React re-renders,
- * 0 hydration mismatch, immediately visible when `prefers-reduced-motion: reduce`).
+ * Lightweight once-only Apple-curve scroll reveal.
+ * Uses asynchronous IntersectionObserver with zero synchronous layout reads on mount
+ * and disconnects immediately upon reveal.
  */
 export function ScrollReveal({
   children,
@@ -83,25 +182,19 @@ export function ScrollReveal({
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 20) {
-      el.classList.add("reveal-visible");
-      return;
-    }
-
     const observer = new IntersectionObserver(
       (entries, obs) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight - 16) {
             el.classList.add("reveal-visible");
-            obs.unobserve(el);
+            obs.disconnect();
             break;
           }
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.04,
+        rootMargin: "0px 0px -24px 0px",
       },
     );
 
@@ -121,9 +214,10 @@ export function ScrollReveal({
 }
 
 /**
- * Spatial depth wrapper for the Hero 3-phone & Liquid Glass telemetry lens composition.
- * Drives `--hx`, `--hy` (-1..1) and `--scroll-shift` (0..1) via requestAnimationFrame
- * with exponential smoothing and automatic 0 Hz idle rest. Disabled on touch / reduced motion.
+ * Ultra-lightweight spatial depth wrapper for the Hero 3-phone composition.
+ * - ZERO scroll-linked style mutations (never touches CSS vars during scroll)
+ * - Subtle mouse-only parallax (`--hx`, `--hy`) throttled via rAF, paused while scrolling
+ *   or scrolled off-screen, with zero `getBoundingClientRect()` reads.
  */
 export function HeroStage({
   children,
@@ -143,58 +237,71 @@ export function HeroStage({
     if (reducedMotion || isCoarse) {
       el.style.setProperty("--hx", "0");
       el.style.setProperty("--hy", "0");
-      el.style.setProperty("--scroll-shift", "0");
       return;
     }
 
+    const releaseScrollMonitor = retainSharedScrollMonitor();
+
+    let isVisible = true;
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    let targetScroll = 0;
-    let currentScroll = 0;
     let rafId: number | null = null;
 
     const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, val));
 
+    const cancelTick = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
     const tick = () => {
       rafId = null;
+      if (!isVisible || sharedScrolling) return;
 
       currentX += (targetX - currentX) * 0.12;
       currentY += (targetY - currentY) * 0.12;
-      currentScroll += (targetScroll - currentScroll) * 0.16;
 
       if (Math.abs(targetX - currentX) < 0.001) currentX = targetX;
       if (Math.abs(targetY - currentY) < 0.001) currentY = targetY;
-      if (Math.abs(targetScroll - currentScroll) < 0.001) currentScroll = targetScroll;
 
       el.style.setProperty("--hx", currentX.toFixed(4));
       el.style.setProperty("--hy", currentY.toFixed(4));
-      el.style.setProperty("--scroll-shift", currentScroll.toFixed(4));
 
-      if (currentX !== targetX || currentY !== targetY || currentScroll !== targetScroll) {
+      if (currentX !== targetX || currentY !== targetY) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
     const schedule = () => {
-      if (rafId === null) {
+      if (rafId === null && isVisible && !sharedScrolling) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isVisible = entry.isIntersecting;
+        if (!isVisible) {
+          cancelTick();
+        }
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(el);
+
     const handlePointerMove = (event: globalThis.PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < -40 || rect.top > window.innerHeight + 40) return;
+      if (event.pointerType !== "mouse" || !isVisible || sharedScrolling) return;
 
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const normX = (event.clientX - centerX) / Math.max(window.innerWidth * 0.45, 280);
-      const normY = (event.clientY - centerY) / Math.max(window.innerHeight * 0.45, 240);
-
-      targetX = clamp(normX, -1, 1);
-      targetY = clamp(normY, -1, 1);
+      const vw = Math.max(window.innerWidth, 320);
+      const vh = Math.max(window.innerHeight, 320);
+      targetX = clamp(((event.clientX / vw) * 2 - 1) * 1.05, -1, 1);
+      targetY = clamp(((event.clientY / vh) * 2 - 1) * 1.05, -1, 1);
       schedule();
     };
 
@@ -204,27 +311,15 @@ export function HeroStage({
       schedule();
     };
 
-    const handleScroll = () => {
-      const range = Math.max(window.innerHeight * 0.85, 520);
-      targetScroll = clamp(window.scrollY / range, 0, 1);
-      schedule();
-    };
-
-    if (window.scrollY > 0) {
-      handleScroll();
-    }
-
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", handlePointerLeave, { passive: true });
-    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
+      cancelTick();
+      observer.disconnect();
+      releaseScrollMonitor();
       window.removeEventListener("pointermove", handlePointerMove);
       document.documentElement.removeEventListener("mouseleave", handlePointerLeave);
-      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -237,7 +332,7 @@ export function HeroStage({
 
 /**
  * Accessible Liquid Glass / Recessed Well segmented tab control with a GPU-accelerated
- * sliding pill capsule measured via useLayoutEffect + ResizeObserver (0 setState in effects).
+ * sliding pill capsule measured via useLayoutEffect + coalesced ResizeObserver.
  */
 export function SlidingTabs<T extends string>({
   items,
@@ -261,6 +356,7 @@ export function SlidingTabs<T extends string>({
   const tabRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const activeIdRef = useRef<T>(value);
   const hasMeasuredRef = useRef(false);
+  const instantRafRef = useRef<number | null>(null);
 
   const itemsSignature = items.map((item) => `${item.id}:${item.label}:${item.badge ?? ""}`).join("|");
 
@@ -270,14 +366,17 @@ export function SlidingTabs<T extends string>({
     const activeButton = tabRefs.current.get(targetId);
     if (!track || !indicator || !activeButton) return;
 
-    // Use un-transformed CSS layout coordinates (offsetLeft/offsetWidth) so ancestor
-    // CSS transforms (e.g. ScrollReveal's initial scale(0.988)) never shrink the pill.
     const width = activeButton.offsetWidth;
     const height = activeButton.offsetHeight;
     if (width <= 0 || height <= 0) return;
 
     const left = activeButton.offsetLeft;
     const top = activeButton.offsetTop;
+
+    if (instantRafRef.current !== null) {
+      window.cancelAnimationFrame(instantRafRef.current);
+      instantRafRef.current = null;
+    }
 
     if (instant) {
       indicator.setAttribute("data-instant", "true");
@@ -292,8 +391,11 @@ export function SlidingTabs<T extends string>({
     track.setAttribute("data-ready", "true");
 
     if (instant) {
-      void indicator.offsetWidth;
-      indicator.removeAttribute("data-instant");
+      // Clear data-instant on next animation frame (avoids synchronous forced layout reflow)
+      instantRafRef.current = window.requestAnimationFrame(() => {
+        instantRafRef.current = null;
+        indicatorRef.current?.removeAttribute("data-instant");
+      });
     }
   }, []);
 
@@ -324,11 +426,16 @@ export function SlidingTabs<T extends string>({
 
     let cancelled = false;
     let skipInitialResize = true;
+    let resizeRaf: number | null = null;
 
-    const snap = () => {
-      if (!cancelled) {
-        measureIndicator(activeIdRef.current, true);
-      }
+    const scheduleSnap = () => {
+      if (cancelled || resizeRaf !== null) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = null;
+        if (!cancelled) {
+          measureIndicator(activeIdRef.current, true);
+        }
+      });
     };
 
     let resizeObserver: ResizeObserver | undefined;
@@ -338,23 +445,30 @@ export function SlidingTabs<T extends string>({
           skipInitialResize = false;
           return;
         }
-        snap();
+        scheduleSnap();
       });
       resizeObserver.observe(track);
       tabRefs.current.forEach((button) => resizeObserver?.observe(button));
     }
 
-    window.addEventListener("resize", snap, { passive: true });
+    window.addEventListener("resize", scheduleSnap, { passive: true });
     if (typeof document !== "undefined" && document.fonts?.ready) {
-      document.fonts.ready.then(snap).catch(() => {
+      document.fonts.ready.then(scheduleSnap).catch(() => {
         /* ignore font readiness failures */
       });
     }
 
     return () => {
       cancelled = true;
+      if (resizeRaf !== null) {
+        window.cancelAnimationFrame(resizeRaf);
+      }
+      if (instantRafRef.current !== null) {
+        window.cancelAnimationFrame(instantRafRef.current);
+        instantRafRef.current = null;
+      }
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", snap);
+      window.removeEventListener("resize", scheduleSnap);
     };
   }, [itemsSignature, measureIndicator]);
 

@@ -417,11 +417,11 @@ export function NutritionInstrument({ className = "" }: { className?: string }) 
           </div>
 
           <h3 className="display mt-4 text-[clamp(1.6rem,2.8vw,2.15rem)] text-[var(--ink)]">
-            So erfassen, wie es gerade passt.
+            Mahlzeiten per Text, Foto oder Barcode loggen.
           </h3>
 
           <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--ink-2)]">
-            Kein Zutatensuchen nach jedem Essen – wähle deinen Modus und sieh direkt, wie
+            Kein Zutatensuchen nach jedem Essen – wähle einen Modus und sieh direkt, wie
             Kalorienbudget und Makros reagieren.
           </p>
 
@@ -510,7 +510,7 @@ export function NutritionInstrument({ className = "" }: { className?: string }) 
                       aria-hidden="true"
                     />
                     <ViewfinderCorners color="rgba(76,224,155,0.92)" insetClass="inset-2" />
-                    <span className="absolute bottom-2 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                    <span className="absolute bottom-2 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/72 px-2 py-0.5 text-[10px] font-semibold text-white">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#4CE09B]" aria-hidden="true" />
                       3 Zutaten
                     </span>

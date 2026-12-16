@@ -14,7 +14,7 @@ export default function ImpressumPage() {
       <h1>Impressum</h1>
       <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
 
-      <h2>Anbieter</h2>
+      <h2>Anbieter der Website und der App für iPhone und Apple Watch</h2>
       <p>
         Erhan Kesbic
         <br />
@@ -25,6 +25,16 @@ export default function ImpressumPage() {
         Deutschland
       </p>
 
+      <h2>Anbieterin der Android-Beta</h2>
+      <p>
+        PrAx Digital Solutions Erhan Kesbic Felix Miehe GbR
+        <br />
+        Vertreten durch Erhan Kesbic und Felix Miehe
+        <br />
+        Seckbacher Landstraße 74
+        <br />
+        60389 Frankfurt am Main, Deutschland
+      </p>
       <h2>Kontakt</h2>
       <p>
         E-Mail: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>

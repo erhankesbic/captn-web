@@ -53,7 +53,7 @@ export default async function Image() {
             Immer an Bord.
           </div>
           <div style={{ marginTop: 26, fontSize: 25, color: "#525761", maxWidth: 560, lineHeight: 1.4 }}>
-            KI-Personal-Trainer für Training, Ernährung &amp; Fortschritt – für iPhone, iPhone Duo und Apple Watch.
+            KI-Personal-Trainer für Training, Ernährung &amp; Fortschritt – für iPhone und Apple Watch.
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center" }}>

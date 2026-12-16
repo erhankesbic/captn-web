@@ -15,7 +15,7 @@ export const SITE_URL = "https://getcaptn.de";
 export type Billing = "monthly" | "yearly";
 
 export type Plan = {
-  id: "free" | "basic" | "premium";
+  id: "free" | "premium";
   name: string;
   tagline: string;
   /** Preis je Abrechnungszeitraum; null = kostenlos */
@@ -33,68 +33,47 @@ export const PLANS: Plan[] = [
   {
     id: "free",
     name: "Free",
-    tagline: "Für den Start ohne Risiko",
+    tagline: "Für dein Training und dein Tagebuch",
     price: null,
     highlights: [
-      "10 KI-Anfragen pro Tag",
-      "KI-Trainingspläne bis 2 Wochen",
-      "Live-Workout mit Pausen-Chronograph",
-      "Ernährung per Text, Barcode oder manuell",
-      "Apple Watch, Apple Health & Widgets",
-    ],
-  },
-  {
-    id: "basic",
-    name: "Basic",
-    tagline: "Adaptives Coaching für jeden Tag",
-    price: { monthly: "4,99 €", yearly: "44,99 €" },
-    perMonth: "3,75 €",
-    savings: "−24 %",
-    yearlyTrial: "7 Tage gratis",
-    highlights: [
-      "30 KI-Anfragen pro Tag",
-      "3 Essens-Fotoanalysen pro Tag",
-      "KI-Trainingspläne bis 6 Wochen",
-      "Plan-Tuning & Trainingsbereitschaft",
-      "Post-Workout-Anpassung & Übungstausch",
+      "Ein KI-Startplan für 7 Tage, wahlweise für Training oder Ernährung",
+      "Eine KI-Anpassung und zwei Essensfotos zum Ausprobieren",
+      "5 Fragen an den Coach pro Woche",
+      "Training und Mahlzeiten selbst eintragen",
+      "Gespeicherte Pläne und Verlauf behalten",
     ],
   },
   {
     id: "premium",
     name: "Premium",
-    tagline: "Die komplette Coaching-Suite",
-    price: { monthly: "7,99 €", yearly: "69,99 €" },
-    perMonth: "5,83 €",
-    savings: "−27 %",
-    yearlyTrial: "7 Tage gratis",
+    tagline: "Für alle, die ihre Pläne regelmäßig anpassen",
+    price: { monthly: "9,99 €", yearly: "79,99 €" },
+    perMonth: "6,67 €",
+    savings: "39,89 € im Jahr sparen",
+    yearlyTrial: "7 Tage gratis bei Berechtigung",
     recommended: true,
     highlights: [
-      "60 KI-Anfragen pro Tag",
-      "5 Essens-Fotoanalysen pro Tag",
-      "KI-Trainingspläne bis 8 Wochen",
-      "Vollständige KI-Fortschrittsanalyse",
-      "Workouts bis zu 7 Tage flexibel verschieben",
+      "5 KI-Pläne pro Tag mit bis zu 8 Wochen Laufzeit",
+      "30 KI-Anpassungen pro Tag",
+      "60 Fragen an den Coach pro Tag",
+      "5 Essensfotos pro Tag analysieren",
+      "10 KI-Analysen pro Tag zu Fortschritt und Ernährung",
     ],
   },
 ];
 
 export type FeatureCell = string | boolean;
 
-/** Spiegel von SubscriptionFeatureCatalog.rows in der App */
 export const FEATURE_MATRIX: {
   label: string;
   free: FeatureCell;
-  basic: FeatureCell;
   premium: FeatureCell;
 }[] = [
-  { label: "KI-Trainingspläne", free: "2 Wo.", basic: "6 Wo.", premium: "8 Wo." },
-  { label: "KI-Fortschrittsanalyse", free: false, basic: false, premium: true },
-  { label: "Essens-Fotoanalysen", free: false, basic: "3 / Tag", premium: "5 / Tag" },
-  { label: "KI-Coach-Chat", free: "10 / Tag", basic: "30 / Tag", premium: "60 / Tag" },
-  { label: "Training optimieren (Plan-Tuning)", free: false, basic: true, premium: true },
-  { label: "Post-Workout-Anpassung", free: false, basic: true, premium: true },
-  { label: "Trainingsbereitschaft & Erholung", free: false, basic: true, premium: true },
-  { label: "KI-Übungsalternativen", free: false, basic: true, premium: true },
-  { label: "Verpasste Sessions nachholen", free: false, basic: true, premium: true },
-  { label: "Workouts flexibel verschieben", free: false, basic: "3 Tage", premium: "7 Tage" },
+  { label: "Tagebuch und bisherige Pläne", free: true, premium: true },
+  { label: "KI-Pläne für Training oder Ernährung", free: "1 × 7 Tage", premium: "5 pro Tag" },
+  { label: "KI-Anpassungen", free: "1 einmalig", premium: "30 pro Tag" },
+  { label: "Essensfotos", free: "2 einmalig", premium: "5 pro Tag" },
+  { label: "Coach-Chat", free: "5 pro Woche", premium: "60 pro Tag" },
+  { label: "KI-Fortschrittsanalyse", free: "Vorschau", premium: "10 pro Tag" },
+  { label: "Datenexport und Kontolöschung", free: true, premium: true },
 ];

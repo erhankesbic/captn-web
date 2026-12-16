@@ -7,7 +7,7 @@ import { Check, ChevronDown } from "./ui";
 
 const BILLING_ITEMS: SlidingTabItem<Billing>[] = [
   { id: "monthly", label: "Monatlich" },
-  { id: "yearly", label: "Jährlich", badge: "· bis −27 %" },
+  { id: "yearly", label: "Jährlich", badge: "· −33 %" },
 ];
 
 export default function Pricing() {
@@ -27,8 +27,8 @@ export default function Pricing() {
         />
       </div>
 
-      {/* 3 Skulpturale Tarif-Karten */}
-      <div className="mt-10 grid gap-5 md:grid-cols-3 md:items-stretch">
+      {/* Free und Premium */}
+      <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2 md:items-stretch">
         {PLANS.map((plan) => {
           const yearly = billing === "yearly";
           return (
@@ -128,7 +128,7 @@ export default function Pricing() {
               >
                 {plan.price
                   ? yearly && plan.yearlyTrial
-                    ? "7 Tage gratis testen"
+                    ? "Testwoche im App Store prüfen"
                     : `${plan.name} wählen`
                   : "Kostenlos laden"}
               </a>
@@ -138,15 +138,28 @@ export default function Pricing() {
         })}
       </div>
 
+      <div className="mx-auto mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-[var(--ink-2)]">
+        <p>
+          <strong>Du nutzt Capt’n schon kostenlos?</strong> Deine bisherigen Gratislimits gelten
+          noch 30 Tage ab dem ersten Hinweis in der App. Du behältst deine Pläne, Einträge und
+          deinen Verlauf. Das 14-Tage-Geschenk für berechtigte Konten endet automatisch und kostet nichts.
+        </p>
+        <p>
+          Startplan, Anpassung und die beiden Fotos gelten einmal pro Free-Konto.
+          Jeden Montag um 0 Uhr UTC bekommst du wieder fünf Fragen für den Chat.
+          In älteren App-Versionen siehst du deine aktuellen Limits im Profil.
+        </p>
+      </div>
+
       {/* Funktionsvergleich (inspiriert von SubscriptionFeatureMatrix.swift) */}
       <details className="faq card mt-7 overflow-hidden">
         <summary className="flex min-h-[68px] items-center justify-between gap-4 px-6 py-4 sm:px-8">
           <div>
             <span className="block text-[16px] font-semibold text-[var(--ink)]">
-              Alle Funktionen im Vergleich
+              Was ist enthalten?
             </span>
             <span className="mt-0.5 block text-xs text-[var(--ink-3)]">
-              Free · Basic · Premium – identisch zur In-App-Übersicht
+              Free und Premium ab App-Version 2.5
             </span>
           </div>
           <span className="chevron flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[var(--well)] text-[var(--ink-2)]">
@@ -156,10 +169,9 @@ export default function Pricing() {
 
         <div className="border-t border-[var(--hairline)] px-4 py-4 sm:px-8 sm:py-5">
           {/* Desktop-Spaltenköpfe */}
-          <div className="hidden grid-cols-[1.5fr_1fr_1fr_1fr] items-center gap-3 pb-3 sm:grid">
+          <div className="hidden grid-cols-[1.5fr_1fr_1fr] items-center gap-3 pb-3 sm:grid">
             <span className="instrument-label text-[var(--ink-3)]">Funktion</span>
             <span className="instrument-label text-center text-[var(--ink-3)]">Free</span>
-            <span className="instrument-label text-center text-[var(--ink-3)]">Basic</span>
             <span className="instrument-label text-center text-[var(--accent-ink)]">Premium</span>
           </div>
 
@@ -167,16 +179,15 @@ export default function Pricing() {
             {FEATURE_MATRIX.map((row) => (
               <div
                 key={row.label}
-                className="grid gap-2.5 py-3.5 sm:grid-cols-[1.5fr_1fr_1fr_1fr] sm:items-center sm:gap-3"
+                className="grid gap-2.5 py-3.5 sm:grid-cols-[1.5fr_1fr_1fr] sm:items-center sm:gap-3"
               >
                 <div className="text-[14.5px] font-medium text-[var(--ink)]">{row.label}</div>
 
-                {/* Mobile 3-Stufen-Schiene (1:1 SubscriptionFeatureMatrix.swift) */}
-                <div className="well grid grid-cols-3 gap-1 p-1 sm:contents">
+                {/* Tarifvergleich auf kleinen Bildschirmen */}
+                <div className="well grid grid-cols-2 gap-1 p-1 sm:contents">
                   {(
                     [
                       ["Free", row.free, false],
-                      ["Basic", row.basic, false],
                       ["Premium", row.premium, true],
                     ] as const
                   ).map(([tierName, val, highlight]) => (
@@ -229,9 +240,12 @@ export default function Pricing() {
       </details>
 
       <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[var(--ink-3)]">
-        Preise für Deutschland inkl. MwSt.; in anderen Ländern gilt der Preis im App Store. Abos
-        verlängern sich automatisch und lassen sich jederzeit in den Einstellungen deiner Apple-ID
-        kündigen. Die kostenlose Testwoche gilt für das Jahresabo bei Neukunden.
+        Preise für Deutschland inklusive MwSt. Bis einschließlich 17. Dezember 2026 kostet Premium
+        7,99 € monatlich oder 69,99 € jährlich. Laufende Abos behalten ihren Preis.
+        Die Ersparnis bezieht sich auf zwölf Monatszahlungen zum neuen Preis.
+        Die Testwoche gilt für berechtigte Jahresabos. Danach wird der volle Jahrespreis fällig.
+        Abos verlängern sich automatisch, bis du sie bei Apple kündigst. Maßgeblich ist der Preis
+        im App Store vor deiner Bestätigung.
       </p>
     </>
   );

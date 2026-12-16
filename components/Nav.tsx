@@ -1,25 +1,34 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { APP_STORE_URL } from "@/lib/site";
 import { AppleLogo, BrandMark } from "./ui";
 
 const LINKS = [
   { href: "/#ueberblick", label: "Überblick" },
-  { href: "/#duo", label: "iPhone Duo" },
   { href: "/#system", label: "Funktionen" },
+  { href: "/zyklus", label: "Zyklus" },
   { href: "/#watch", label: "Apple Watch" },
   { href: "/#preise", label: "Preise" },
   { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 14);
+    let last = false;
+    const onScroll = () => {
+      const next = window.scrollY > 14;
+      if (next !== last) {
+        last = next;
+        setScrolled(next);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -48,7 +57,7 @@ export default function Nav() {
       <div className="wrap">
         <nav
           aria-label="Hauptnavigation"
-          className={`pointer-events-auto flex h-14 items-center justify-between rounded-full px-3 pl-3.5 transition-all duration-300 sm:h-[58px] sm:px-4 ${
+          className={`pointer-events-auto flex h-14 items-center justify-between rounded-full px-3 pl-3.5 transition-[background-color,box-shadow,border-color] duration-200 sm:h-[58px] sm:px-4 ${
             scrolled || open ? "liquid-glass" : "nav-glass-idle"
           }`}
         >
@@ -65,16 +74,24 @@ export default function Nav() {
           </Link>
 
           <ul className="hidden items-center gap-0.5 md:flex lg:gap-1">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium text-[var(--ink-2)] transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] hover:text-[var(--ink)] lg:px-3.5 lg:text-[13.5px]"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            {LINKS.map((l) => {
+              const isActive = l.href === pathname;
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors lg:px-3.5 lg:text-[13.5px] ${
+                      isActive
+                        ? "bg-[color-mix(in_srgb,var(--cycle-rose)_12%,transparent)] font-semibold text-[var(--cycle-rose)]"
+                        : "text-[var(--ink-2)] hover:bg-[color-mix(in_srgb,var(--ink)_5%,transparent)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-1.5">
